@@ -1,0 +1,117 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entries/my_room/scripts/expedition/cabin/rack.gd" id="field_rack"]
+[ext_resource type="Script" path="res://entries/my_room/scripts/expedition/expedition.gd" id="controller"]
+[ext_resource type="Script" path="res://entries/my_room/scripts/expedition/pier.gd" id="pier"]
+[ext_resource type="Script" path="res://entries/my_room/scripts/expedition/night.gd" id="night"]
+[ext_resource type="Texture2D" path="res://entries/my_room/assets/expedition/ridgeline.png" id="sky"]
+[ext_resource type="Shader" path="res://entries/my_room/scripts/expedition/ridge.gdshader" id="mountains"]
+[ext_resource type="Script" path="res://entries/my_room/scripts/expedition/launch/skiff.gd" id="skiff"]
+[ext_resource type="PackedScene" path="res://shared/interaction/interactive_component.tscn" id="action"]
+
+[sub_resource type="ShaderMaterial" id="ridge"]
+shader = ExtResource("mountains")
+
+[sub_resource type="RectangleShape2D" id="rack"]
+size = Vector2(136, 40)
+
+[sub_resource type="RectangleShape2D" id="plinth"]
+size = Vector2(288, 48)
+
+[sub_resource type="RectangleShape2D" id="legs_port"]
+size = Vector2(118, 48)
+
+[sub_resource type="RectangleShape2D" id="legs_starboard"]
+size = Vector2(94, 48)
+
+[sub_resource type="RectangleShape2D" id="south"]
+size = Vector2(288, 48)
+
+[sub_resource type="RectangleShape2D" id="west"]
+size = Vector2(48, 96)
+
+[node name="西侧发射台" type="Node2D"]
+y_sort_enabled = true
+texture_filter = 1
+script = ExtResource("controller")
+
+[node name="山谷" type="Sprite2D" parent="."]
+z_index = -11
+material = SubResource("ridge")
+position = Vector2(-187, 491)
+scale = Vector2(0.2360446571, 0.2360446571)
+texture = ExtResource("sky")
+
+[node name="木栈桥" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("pier")
+
+[node name="泊位" type="StaticBody2D" parent="."]
+position = Vector2(-144, 600)
+
+[node name="碰撞" type="CollisionShape2D" parent="泊位"]
+shape = SubResource("plinth")
+
+[node name="左支脚" type="CollisionShape2D" parent="泊位"]
+position = Vector2(-85,48)
+shape = SubResource("legs_port")
+
+[node name="右支脚" type="CollisionShape2D" parent="泊位"]
+position = Vector2(97,48)
+shape = SubResource("legs_starboard")
+
+[node name="南缘" type="StaticBody2D" parent="."]
+position = Vector2(-144, 792)
+
+[node name="碰撞" type="CollisionShape2D" parent="南缘"]
+shape = SubResource("south")
+
+[node name="西栏" type="StaticBody2D" parent="."]
+position = Vector2(-312, 720)
+
+[node name="碰撞" type="CollisionShape2D" parent="西栏"]
+shape = SubResource("west")
+
+[node name="舱外服" type="StaticBody2D" parent="."]
+position = Vector2(456, 765)
+
+[node name="碰撞" type="CollisionShape2D" parent="舱外服"]
+position = Vector2(0, -25)
+shape = SubResource("rack")
+
+[node name="服装" type="Node2D" parent="舱外服"]
+script = ExtResource("field_rack")
+
+[node name="地灯" type="Node2D" parent="."]
+z_index = -3
+script = ExtResource("night")
+
+[node name="探险船" type="Sprite2D" parent="."]
+position = Vector2(-136,644)
+script = ExtResource("skiff")
+
+[node name="火星与电波" type="Node2D" parent="."]
+z_index = 1
+script = ExtResource("night")
+air = true
+
+[node name="登船" parent="." instance=ExtResource("action")]
+position = Vector2(-136, 666)
+action = 3
+prompt_text = ""
+metadata/wing_label = "乘引力束登船"
+metadata/wing_room = "西侧发射台"
+
+[node name="听风" parent="." instance=ExtResource("action")]
+position = Vector2(-224,704)
+action = 3
+prompt_text = ""
+metadata/wing_label = "坐下听一会儿"
+metadata/wing_room = "西侧发射台"
+
+[node name="试音" parent="." instance=ExtResource("action")]
+position = Vector2(460,686)
+action = 3
+prompt_text = ""
+metadata/wing_label = "穿上舱外服"
+metadata/wing_room = "西侧发射台"

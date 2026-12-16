@@ -1,0 +1,181 @@
+{
+  "name": "泉水叮咚的小屋",
+  "cell_pixels": 48,
+  "levels": [
+    {
+      "id": "level_1f", "name": "一楼 · 起居", "size": [28, 18],
+      "entry": [13, 14], "landing": [13, -2],
+      "rooms": [
+        {"id": "living", "name": "起居室", "rect": [1, 1, 10, 9], "finish": "wood"},
+        {"id": "hearth", "name": "火炉暖廊", "rect": [1, 11, 10, 6], "finish": "clay"},
+        {"id": "stair", "name": "楼梯厅", "rect": [12, 1, 4, 10], "finish": "hall"},
+        {"id": "foyer", "name": "玄关", "rect": [12, 12, 4, 5], "finish": "hall"},
+        {"id": "kitchen", "name": "厨房", "rect": [17, 1, 10, 6], "finish": "clay"},
+        {"id": "dining", "name": "餐厅", "rect": [17, 8, 10, 5], "finish": "wood"},
+        {"id": "pantry", "name": "茶水间", "rect": [17, 14, 10, 3], "finish": "clay"}
+      ],
+      "doors": [
+        {"rooms": ["living", "stair"], "rect": [11, 4, 1, 2]},
+        {"rooms": ["living", "hearth"], "rect": [5, 10, 2, 1]},
+        {"rooms": ["hearth", "foyer"], "rect": [11, 13, 1, 2]},
+        {"rooms": ["stair", "foyer"], "rect": [13, 11, 2, 1]},
+        {"rooms": ["stair", "kitchen"], "rect": [16, 3, 1, 2]},
+        {"rooms": ["stair", "dining"], "rect": [16, 8, 1, 2]},
+        {"rooms": ["kitchen", "dining"], "rect": [21, 7, 2, 1]},
+        {"rooms": ["dining", "pantry"], "rect": [21, 13, 2, 1]},
+        {"rooms": ["foyer", "pantry"], "rect": [16, 14, 1, 2]},
+        {"rooms": ["foyer", "outside"], "rect": [13, 17, 2, 1]}
+      ],
+      "stairs": [
+        {"to": "level_2f", "label": "上二楼", "rect": [11, -5, 2, 2], "approach": [11, -3]},
+        {"to": "level_b1", "label": "下地下一层", "rect": [15, -5, 2, 2], "approach": [16, -3]}
+      ],
+      "props": [
+        {"room":"living","id":"shelf","name":"书架","kind":"storage","rect":[1,1,4,1]},
+        {"room":"living","id":"sofa","name":"沙发","kind":"seat","rect":[2,3,4,1]},
+        {"room":"living","id":"tea_table","name":"茶几","kind":"table","rect":[4,5,2,1]},
+        {"room":"living","id":"water_basin","name":"竹引石水钵","kind":"water","rect":[1,7,2,2],"asset":"spring_basin.png"},
+        {"room":"living","id":"low_stool","name":"原木矮凳","kind":"seat","rect":[4,7,1,1],"asset":"wooden_stool.png"},
+        {"room":"living","id":"fern","name":"青瓷盆栽","kind":"plant","rect":[9,1,1,2],"asset":"moss_fern.png"},
+        {"room":"hearth","id":"fire","name":"火炉","kind":"fire","rect":[2,12,2,2]},
+        {"room":"hearth","id":"bench","name":"烤火长凳","kind":"seat","rect":[5,15,3,1]},
+        {"room":"hearth","id":"wood_box","name":"柴篮","kind":"storage","rect":[1,15,2,1]},
+        {"room":"foyer","id":"shoe_rack","name":"鞋架","kind":"storage","rect":[12,15,1,2]},
+        {"room":"foyer","id":"umbrella","name":"雨伞桶","kind":"storage","rect":[15,16,1,1]},
+        {"room":"kitchen","id":"counter","name":"灶台与水槽","kind":"counter","rect":[18,1,8,1]},
+        {"room":"kitchen","id":"prep","name":"备菜台","kind":"table","rect":[21,4,3,1]},
+        {"room":"dining","id":"table","name":"餐桌","kind":"table","rect":[20,9,4,2]},
+        {"room":"dining","id":"chair_w","name":"餐椅","kind":"seat","rect":[19,9,1,1]},
+        {"room":"dining","id":"chair_e","name":"餐椅","kind":"seat","rect":[24,9,1,1]},
+        {"room":"pantry","id":"cupboard","name":"茶罐与杯柜","kind":"storage","rect":[18,16,7,1]}
+      ],
+      "features": [
+        {"id":"marshmallow","room":"hearth","game":"星际拓荒","name":"烤棉花糖","at":[4,13],"detail":"石地炉边留出操作面，长凳朝向火炉，柴篮靠墙。"},
+        {"id":"scales","room":"stair","game":"神之天平","name":"三只小猪","at":[13,1],"detail":"穿过北回廊直达酒馆，中央保留两格通道。"}
+      ],
+      "resident": {"at":[7,3],"waypoints":[[8,5],[7,7],[6,3]]}
+    },
+    {
+      "id": "level_2f", "name": "二楼 · 私室与收藏", "size": [28, 15],
+      "entry": [13, 4], "landing": [13, 4],
+      "rooms": [
+        {"id":"bedroom","name":"卧室","rect":[1,1,10,7],"finish":"wood"},
+        {"id":"bath","name":"盥洗间","rect":[1,9,3,5],"finish":"clay"},
+        {"id":"dressing","name":"穿衣镜室","rect":[5,9,6,5],"finish":"wood"},
+        {"id":"stair","name":"楼梯厅","rect":[12,1,4,13],"finish":"hall"},
+        {"id":"study","name":"收藏书房","rect":[17,1,10,6],"finish":"wood"},
+        {"id":"cards","name":"牌桌茶室","rect":[17,8,10,6],"finish":"wood"}
+      ],
+      "doors": [
+        {"rooms":["bedroom","stair"],"rect":[11,3,1,2]},
+        {"rooms":["bedroom","dressing"],"rect":[8,8,2,1]},
+        {"rooms":["bath","dressing"],"rect":[4,11,1,2]},
+        {"rooms":["dressing","stair"],"rect":[11,10,1,2]},
+        {"rooms":["stair","study"],"rect":[16,3,1,2]},
+        {"rooms":["stair","cards"],"rect":[16,10,1,2]}
+      ],
+      "stairs": [{"to":"level_1f","label":"下一楼","rect":[14,1,2,2],"approach":[15,3]}],
+      "props": [
+        {"room":"bedroom","id":"bed","name":"床与被褥","kind":"bed","rect":[2,1,3,4]},
+        {"room":"bedroom","id":"nightstand","name":"床头柜","kind":"table","rect":[5,1,1,1]},
+        {"room":"bedroom","id":"linen","name":"衣柜","kind":"storage","rect":[8,1,3,1]},
+        {"room":"bedroom","id":"bed_rug","name":"床边织毯","kind":"rug","rect":[5,2,3,3],"solid":false},
+        {"room":"bath","id":"washbasin","name":"洗面盆","kind":"water","rect":[1,9,1,1]},
+        {"room":"bath","id":"laundry","name":"脏衣篮","kind":"storage","rect":[1,10,1,1]},
+        {"room":"bath","id":"bathtub","name":"小浴槽","kind":"water","rect":[1,12,2,2]},
+        {"room":"dressing","id":"mirror","name":"穿衣镜","kind":"mirror","rect":[6,9,2,1]},
+        {"room":"dressing","id":"mirror_rug","name":"镜前脚印","kind":"rug","rect":[6,10,3,2],"solid":false},
+        {"room":"stair","id":"landing_bench","name":"楼梯窗凳","kind":"seat","rect":[12,1,2,1]},
+        {"room":"study","id":"display","name":"龙纹展柜","kind":"display","rect":[18,1,5,1]},
+        {"room":"study","id":"reflex","name":"反应仪","kind":"machine","rect":[24,2,2,1]},
+        {"room":"study","id":"bookdesk","name":"写字台","kind":"table","rect":[18,5,3,1]},
+        {"room":"cards","id":"card_table","name":"牌桌","kind":"table","rect":[21,10,3,2]},
+        {"room":"cards","id":"chair","name":"座椅","kind":"seat","rect":[24,10,1,1]},
+        {"room":"cards","id":"tea","name":"茶盘边柜","kind":"counter","rect":[18,12,2,1]}
+      ],
+      "features": [
+        {"id":"mirror","room":"dressing","game":"蔚蓝","name":"镜中另一个自己","at":[6,10],"detail":"穿衣镜连着卧室和盥洗间，另一侧可以直接回楼梯厅。"},
+        {"id":"reaction","room":"study","game":"CS2","name":"龙纹展柜与反应仪","at":[24,3],"detail":"枪柜在靠墙陈列带，反应仪前留出独立操作位。"},
+        {"id":"card_puzzle","room":"cards","game":"游戏王","name":"一回合残局","at":[20,10],"detail":"牌桌居中，茶盘放在顺手的边柜上。"}
+      ]
+    },
+    {
+      "id": "level_b1", "name": "地下一层 · 储藏与试炼", "size": [28, 20],
+      "entry": [13, 4], "landing": [13, 4],
+      "rooms": [
+        {"id":"mine","name":"旧矿道","rect":[1,1,10,11],"finish":"stone"},
+        {"id":"storage","name":"储藏洗衣间","rect":[1,13,10,6],"finish":"clay"},
+        {"id":"stair","name":"安全走廊","rect":[12,1,4,18],"finish":"hall"},
+        {"id":"pogo","name":"练习廊","rect":[17,1,10,8],"finish":"stone"},
+        {"id":"encounter","name":"会客暗室","rect":[17,10,10,9],"finish":"wood"}
+      ],
+      "doors": [
+        {"rooms":["mine","stair"],"rect":[11,3,1,2]},
+        {"rooms":["storage","stair"],"rect":[11,14,1,2]},
+        {"rooms":["stair","pogo"],"rect":[16,3,1,2]},
+        {"rooms":["stair","encounter"],"rect":[16,12,1,2]}
+      ],
+      "stairs": [
+        {"to":"level_1f","label":"上一楼","rect":[12,1,2,2],"approach":[12,3]},
+        {"to":"level_b2","label":"下地下二层","rect":[14,1,2,2],"approach":[15,3]}
+      ],
+      "props": [
+        {"room":"mine","id":"mine_shelf","name":"矿工工具架","kind":"storage","rect":[2,1,4,1]},
+        {"room":"mine","id":"eye","name":"漂浮眼形矿灵","kind":"machine","rect":[7,2,2,2],"solid":false},
+        {"room":"mine","id":"boulder_track","name":"滚石线","kind":"hazard","rect":[1,6,10,1],"solid":false},
+        {"room":"mine","id":"alcove_before","name":"候车侧龛","kind":"safe","rect":[3,4,2,2],"solid":false},
+        {"room":"mine","id":"alcove_after","name":"避石侧龛","kind":"safe","rect":[7,7,2,2],"solid":false},
+        {"room":"mine","id":"chest","name":"旧宝箱","kind":"storage","rect":[2,10,2,1]},
+        {"room":"storage","id":"supplies","name":"备用物料柜","kind":"storage","rect":[1,13,6,1]},
+        {"room":"storage","id":"wash","name":"洗衣槽","kind":"counter","rect":[2,17,4,1]},
+        {"room":"storage","id":"crate","name":"搬运箱","kind":"storage","rect":[8,17,2,1]},
+        {"room":"pogo","id":"blade","name":"钉刃柜","kind":"display","rect":[19,1,4,1]},
+        {"room":"pogo","id":"practice","name":"试炼入口空地","kind":"rug","rect":[20,3,5,4],"solid":false},
+        {"room":"pogo","id":"repair","name":"磨刀桌","kind":"table","rect":[23,7,3,1]},
+        {"room":"encounter","id":"visitor","name":"守门人位置","kind":"seat","rect":[23,12,2,1]},
+        {"room":"encounter","id":"guest","name":"会客沙发","kind":"seat","rect":[20,16,4,1]},
+        {"room":"encounter","id":"lamps","name":"小灯与边柜","kind":"storage","rect":[25,16,2,1]}
+      ],
+      "features": [
+        {"id":"mine","room":"mine","game":"泰拉瑞亚","name":"眼形矿灵、滚石与宝箱","at":[8,4],"detail":"进门先观察，滚石线两侧有候车区和避石区，宝箱在风险线之后。"},
+        {"id":"pogo","room":"pogo","game":"空洞骑士","name":"钉刃柜与下劈试炼","at":[20,2],"detail":"试炼在独立小游戏中运行，房间只安排展柜、操作位和磨刀桌。"},
+        {"id":"encounter","room":"encounter","game":"传说之下","name":"守门人遭遇","at":[23,13],"detail":"会客区可以从原门离开，弹幕与宽恕流程放在独立界面。"}
+      ]
+    },
+    {
+      "id": "level_b2", "name": "地下二层 · 工坊", "size": [28, 16],
+      "entry": [13, 4], "landing": [13, 4],
+      "rooms": [
+        {"id":"portal","name":"双门实验室","rect":[1,1,10,9],"finish":"stone"},
+        {"id":"music","name":"音乐角","rect":[1,11,10,4],"finish":"wood"},
+        {"id":"stair","name":"楼梯厅","rect":[12,1,4,14],"finish":"hall"},
+        {"id":"patrol","name":"巡防站","rect":[17,1,10,8],"finish":"stone"},
+        {"id":"repair","name":"维修备件间","rect":[17,10,10,5],"finish":"clay"}
+      ],
+      "doors": [
+        {"rooms":["portal","stair"],"rect":[11,4,1,2]},
+        {"rooms":["portal","music"],"rect":[5,10,2,1]},
+        {"rooms":["stair","patrol"],"rect":[16,3,1,2]},
+        {"rooms":["patrol","repair"],"rect":[21,9,2,1]},
+        {"rooms":["stair","repair"],"rect":[16,11,1,2]}
+      ],
+      "stairs": [{"to":"level_b1","label":"上地下一层","rect":[12,1,2,2],"approach":[12,3]}],
+      "props": [
+        {"room":"portal","id":"lab_grid","name":"双门测试区","kind":"safe","rect":[2,2,8,7],"solid":false},
+        {"room":"portal","id":"projector","name":"双门投射器架","kind":"machine","rect":[8,1,2,1]},
+        {"room":"portal","id":"cube","name":"可移动方块","kind":"storage","rect":[4,4,1,1]},
+        {"room":"portal","id":"plate","name":"感压按钮","kind":"safe","rect":[8,7,2,1],"solid":false},
+        {"room":"music","id":"music_box","name":"音乐盒","kind":"machine","rect":[2,11,2,1]},
+        {"room":"music","id":"listen","name":"听音长凳","kind":"seat","rect":[6,13,3,1]},
+        {"room":"patrol","id":"watcher","name":"四足小守卫","kind":"machine","rect":[21,2,3,3]},
+        {"room":"patrol","id":"workbench","name":"检修台","kind":"counter","rect":[18,1,5,1]},
+        {"room":"repair","id":"spares","name":"电缆和零件架","kind":"storage","rect":[19,14,7,1]},
+        {"room":"repair","id":"lamp","name":"检修灯与工具台","kind":"table","rect":[24,10,2,2]}
+      ],
+      "features": [
+        {"id":"portal","room":"portal","game":"传送门","name":"双门与音乐盒","at":[8,2],"detail":"方块与按钮在测试区中，音乐角只从实验室侧进入。"},
+        {"id":"watcher","room":"patrol","game":"Deadlock","name":"四足小守卫","at":[22,5],"detail":"守卫停在检修台前，正面面向访客，巡防站与备件间相邻。"}
+      ]
+    }
+  ]
+}

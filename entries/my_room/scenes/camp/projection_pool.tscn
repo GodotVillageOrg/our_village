@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entries/my_room/scripts/expedition/projection/projection.gd" id="controller"]
+[ext_resource type="Script" path="res://entries/my_room/scripts/expedition/projection/contact.gd" id="light"]
+[ext_resource type="Script" path="res://entries/my_room/scripts/expedition/projection/pedestal.gd" id="columns"]
+[ext_resource type="PackedScene" path="res://shared/interaction/interactive_component.tscn" id="action"]
+
+[ext_resource type="Script" path="res://entries/my_room/scripts/expedition/projection/resonance.gd" id="res"]
+[ext_resource type="Shader" path="res://entries/my_room/scripts/expedition/projection/exposure.gdshader" id="exposure"]
+
+[sub_resource type="ShaderMaterial" id="fade"]
+resource_local_to_scene = true
+shader = ExtResource("exposure")
+
+[sub_resource type="RectangleShape2D" id="base"]
+size = Vector2(54, 11)
+
+[node name="投影石座" type="Node2D"]
+y_sort_enabled = true
+texture_filter = 1
+script = ExtResource("controller")
+
+[node name="共鸣" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("res")
+
+[node name="视野" type="CanvasLayer" parent="."]
+layer = 1
+
+[node name="暗角" type="ColorRect" parent="视野"]
+visible = false
+material = SubResource("fade")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="脚影" type="Node2D" parent="."]
+position = Vector2(0, 22)
+z_index = -3
+script = ExtResource("light")
+
+[node name="双柱" type="Sprite2D" parent="."]
+position = Vector2(0, 22)
+script = ExtResource("columns")
+
+[node name="投影微光" type="Node2D" parent="."]
+position = Vector2(0, 22)
+z_index = 4
+script = ExtResource("light")
+radiance = true
+
+[node name="柱脚" type="StaticBody2D" parent="."]
+position = Vector2(0, 21)
+
+[node name="碰撞" type="CollisionShape2D" parent="柱脚"]
+shape = SubResource("base")
+
+[node name="放置" parent="." instance=ExtResource("action")]
+position = Vector2(0, 20)
+action = 3
+prompt_text = ""
+metadata/wing_label = "插入投影石"
+metadata/wing_room = "投影石座"

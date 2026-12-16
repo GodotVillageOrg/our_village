@@ -1,0 +1,95 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" uid="uid://yb3q8iqa10yv" path="res://entries/my_room/scripts/campfire/campfire.gd" id="2_5o4ma"]
+[ext_resource type="PackedScene" path="res://shared/interaction/interactive_component.tscn" id="3_5o4ma"]
+[ext_resource type="Texture2D" uid="uid://byx6jc27kujm2" path="res://entries/my_room/assets/campfire/sprites/fire_strip.png" id="5_m33fg"]
+[ext_resource type="Script" uid="uid://byv5coxs58igc" path="res://entries/my_room/scripts/campfire/approach.gd" id="7_ghpof"]
+[ext_resource type="Script" uid="uid://dwb18s08igx3x" path="res://entries/my_room/scripts/campfire/roasting.gd" id="8_roast_activity"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wf1qv"]
+atlas = ExtResource("5_m33fg")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ghpof"]
+atlas = ExtResource("5_m33fg")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2nnh0"]
+atlas = ExtResource("5_m33fg")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pvm77"]
+atlas = ExtResource("5_m33fg")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rk31u"]
+atlas = ExtResource("5_m33fg")
+region = Rect2(384, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ckax"]
+atlas = ExtResource("5_m33fg")
+region = Rect2(480, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5ufdw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wf1qv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ghpof")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2nnh0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pvm77")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rk31u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ckax")
+}],
+"loop": 1,
+"name": &"burn",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ufdw"]
+size = Vector2(64, 18)
+
+[node name="Campfire" type="Node2D" unique_id=1490653625]
+script = ExtResource("2_5o4ma")
+
+[node name="InteractiveComponent" parent="." unique_id=82495888 instance=ExtResource("3_5o4ma")]
+position = Vector2(0, 24)
+prompt_text = "按 E 烤棉花糖"
+
+[node name="Flame" type="AnimatedSprite2D" parent="." unique_id=521833437]
+sprite_frames = SubResource("SpriteFrames_5ufdw")
+animation = &"burn"
+autoplay = "burn"
+
+[node name="RoastStand" type="Marker2D" parent="." unique_id=889569772]
+position = Vector2(72, 24)
+
+[node name="RoastWalk" type="Node" parent="." unique_id=1045901712]
+script = ExtResource("7_ghpof")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2063301802]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1183361928]
+position = Vector2(0, 18)
+shape = SubResource("RectangleShape2D_5ufdw")
+
+[node name="HeatPoint" type="Marker2D" parent="." unique_id=295677380]
+
+[node name="RoastActivity" type="Node2D" parent="." unique_id=1786577141 node_paths=PackedStringArray("manual_heat_point")]
+z_index = 1
+script = ExtResource("8_roast_activity")
+manual_heat_point = NodePath("../HeatPoint")
+
+[node name="FoodAction" parent="RoastActivity" unique_id=1457544860 instance=ExtResource("3_5o4ma")]
+position = Vector2(72, -16)
+prompt_text = ""

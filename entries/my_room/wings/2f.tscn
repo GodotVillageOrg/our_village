@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entries/my_room/wings/landing.gd" id="1"]
+[ext_resource type="TileSet" path="res://shared/tileset/nav_tileset.tres" id="2"]
+[ext_resource type="Script" path="res://entries/my_room/wings/wing.gd" id="3"]
+
+[node name="Floor2F" type="Node2D"]
+y_sort_enabled = true
+texture_filter = 1
+script = ExtResource("1")
+
+[node name="NavLayer" type="TileMapLayer" parent="."]
+visible = false
+tile_set = ExtResource("2")
+
+[node name="EntryPoint" type="Marker2D" parent="." groups=["entry_point"]]
+position = Vector2(648, 216)
+
+[node name="Wing" type="Node2D" parent="."]
+y_sort_enabled = true
+script = ExtResource("3")
+floor_id = "level_2f"
