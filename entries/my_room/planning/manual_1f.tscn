@@ -1,0 +1,1603 @@
+[gd_scene format=4 uid="uid://d2oavngcexwng"]
+
+[ext_resource type="Script" path="res://entries/my_room/scripts/expedition/cabin/receiver.gd" id="cabin_receiver"]
+[ext_resource type="Script" path="res://entries/my_room/scripts/expedition/cabin/recorder.gd" id="cabin_recorder"]
+[ext_resource type="Script" path="res://entries/my_room/scripts/expedition/cabin/orrery.gd" id="cabin_orrery"]
+[ext_resource type="Script" path="res://entries/my_room/scripts/expedition/cabin/shelter.gd" id="canvas_bay"]
+[ext_resource type="PackedScene" path="res://entries/my_room/scenes/camp/field_camp.tscn" id="camp_cabin"]
+[ext_resource type="PackedScene" path="res://entries/my_room/scenes/camp/launch.tscn" id="camp_launch"]
+[ext_resource type="PackedScene" path="res://entries/my_room/wings/guild/tavern.tscn" id="guild_day"]
+[ext_resource type="Script" path="res://entries/my_room/wings/rooms/scales.gd" id="gallery_floor"]
+
+[ext_resource type="PackedScene" path="res://shared/interaction/interactive_component.tscn" id="3_5o4ma"]
+[ext_resource type="Script" uid="uid://b8thrl0r1h0xp" path="res://entries/my_room/scripts/stargazing/star_chart.gd" id="9_stargazing"]
+[ext_resource type="Texture2D" uid="uid://cfky5im51j8h1" path="res://shared/tileset/textures/furnitures/1_Generic_48x48.png" id="commons"]
+[ext_resource type="Script" uid="uid://mihamaukivxf" path="res://entries/my_room/scripts/door_lintel.gd" id="door_lintel"]
+[ext_resource type="Texture2D" uid="uid://cux7j6suqvf4w" path="res://entries/my_room/assets/lunar_outpost/lighting/fire_glow.png" id="fire_glow"]
+[ext_resource type="PackedScene" path="res://entries/my_room/scenes/camp/campfire.tscn" id="fire_scene"]
+[ext_resource type="Script" uid="uid://54tvtthpatiq" path="res://entries/my_room/scripts/architecture/fitted_cabinet.gd" id="fitted_cabinet"]
+[ext_resource type="TileSet" uid="uid://c0hwr66afoufj" path="res://entries/my_room/assets/lunar_outpost/terrain/room_with_pine.tres" id="floors"]
+[ext_resource type="Script" uid="uid://dyu828ihkndcs" path="res://entries/my_room/scripts/architecture/floor_joinery.gd" id="floor_joinery"]
+[ext_resource type="Script" uid="uid://dfpa1gq81mtmc" path="res://entries/my_room/scripts/architecture/foot_shadow.gd" id="foot_shadow"]
+[ext_resource type="Script" uid="uid://bsccjeeooc1m5" path="res://entries/my_room/scripts/ground_floor.gd" id="ground_floor"]
+[ext_resource type="Texture2D" uid="uid://cmydotndams7d" path="res://entries/my_room/assets/lunar_outpost/props/hanging_kettle.png" id="hanging_kettle"]
+[ext_resource type="Texture2D" uid="uid://bmwk7b1wn7d84" path="res://shared/tileset/textures/furnitures/12_Kitchen_48x48.png" id="kitch"]
+[ext_resource type="Texture2D" uid="uid://c7864losbcg28" path="res://entries/my_room/assets/lunar_outpost/props/lantern.png" id="lantern"]
+[ext_resource type="Texture2D" uid="uid://dvvs15m3tijos" path="res://entries/my_room/assets/lunar_outpost/lighting/lantern_glow.png" id="lantern_glow"]
+[ext_resource type="Texture2D" uid="uid://bs4n7wfpcbwqc" path="res://shared/tileset/textures/furnitures/2_LivingRoom_48x48.png" id="living"]
+[ext_resource type="Texture2D" uid="uid://bqpa6rfc5krxd" path="res://entries/my_room/assets/lunar_outpost/props/marshmallow_tin.png" id="marshmallow_tin"]
+[ext_resource type="Texture2D" uid="uid://dorjc1hqa3s03" path="res://entries/my_room/assets/home/moss_fern.png" id="moss_fern"]
+[ext_resource type="TileSet" uid="uid://cgryq4oxcic7y" path="res://shared/tileset/nav_tileset.tres" id="nav"]
+[ext_resource type="Script" uid="uid://cy7oneua8p83t" path="res://entries/my_room/scripts/architecture/night_window.gd" id="night_window"]
+[ext_resource type="PackedScene" uid="uid://cu45kxwnynsi" path="res://shared/npc/npc.tscn" id="npc"]
+[ext_resource type="Texture2D" uid="uid://bn8y5ixoabkid" path="res://entries/my_room/assets/lunar_outpost/architecture/planet_window.png" id="planet_window"]
+[ext_resource type="PackedScene" path="res://shared/scene_portal/exit_portal.tscn" id="portal"]
+[ext_resource type="Script" path="res://entries/my_room/scripts/architecture/letter_gallery.gd" id="gallery"]
+[ext_resource type="Texture2D" uid="uid://bc8a0dtgyssd0" path="res://entries/my_room/char/sheet.png" id="resident"]
+[ext_resource type="Script" path="res://entries/my_room/char/headset.gd" id="resident_headset"]
+[ext_resource type="Texture2D" uid="uid://dato3xetjma5y" path="res://entries/my_room/assets/lunar_outpost/props/rocking_chair.png" id="rocking_chair"]
+[ext_resource type="Script" uid="uid://cxsn32fsef4tb" path="res://entries/my_room/scripts/architecture/room_light.gd" id="room_light"]
+[ext_resource type="Texture2D" uid="uid://velnco0w2ual" path="res://entries/my_room/assets/home/spring_basin.png" id="spring_basin"]
+[ext_resource type="Texture2D" uid="uid://4lb7bf28vmfw" path="res://shared/tileset/textures/furnitures/20_Japanese_interiors_48x48.png" id="tea"]
+[ext_resource type="Script" uid="uid://dtjqlxolip8i1" path="res://entries/my_room/scripts/architecture/door_threshold.gd" id="threshold"]
+[ext_resource type="Texture2D" uid="uid://bwc7oci3oaks6" path="res://entries/my_room/assets/lunar_outpost/architecture/veranda.png" id="veranda"]
+[ext_resource type="Script" uid="uid://dctqoghtbjeb7" path="res://entries/my_room/scripts/architecture/cutaway_wall.gd" id="wall_skin"]
+[ext_resource type="Texture2D" uid="uid://tfssxpipt73c" path="res://entries/my_room/assets/lunar_outpost/lighting/window_light.png" id="window_light"]
+[ext_resource type="Texture2D" uid="uid://ij0ijv4ly3id" path="res://entries/my_room/assets/home/wooden_stool.png" id="wooden_stool"]
+
+[sub_resource type="RectangleShape2D" id="Wall_11"]
+resource_local_to_scene = true
+size = Vector2(240, 96)
+
+[sub_resource type="RectangleShape2D" id="Wall_12"]
+resource_local_to_scene = true
+size = Vector2(240, 96)
+
+[sub_resource type="RectangleShape2D" id="Wall_17"]
+resource_local_to_scene = true
+size = Vector2(48, 48)
+
+[sub_resource type="RectangleShape2D" id="Wall_21"]
+resource_local_to_scene = true
+size = Vector2(48, 48)
+
+[sub_resource type="RectangleShape2D" id="NorthPassageSensor"]
+size = Vector2(96, 88)
+
+[sub_resource type="RectangleShape2D" id="Cabin_78x30"]
+size = Vector2(78, 30)
+
+[sub_resource type="RectangleShape2D" id="Rect_30x19"]
+size = Vector2(30, 19)
+
+[sub_resource type="RectangleShape2D" id="Rect_18x19"]
+size = Vector2(18, 19)
+
+[sub_resource type="RectangleShape2D" id="Rect_61x29"]
+size = Vector2(61, 29)
+
+[sub_resource type="RectangleShape2D" id="Cabin_80x66"]
+size = Vector2(80, 66)
+
+[sub_resource type="RectangleShape2D" id="Cabin_102x66"]
+size = Vector2(102, 66)
+
+[sub_resource type="RectangleShape2D" id="Rect_104x40"]
+size = Vector2(104, 40)
+
+[sub_resource type="RectangleShape2D" id="Wall_03"]
+resource_local_to_scene = true
+size = Vector2(48, 144)
+
+[sub_resource type="RectangleShape2D" id="Wall_07"]
+resource_local_to_scene = true
+size = Vector2(48, 96)
+
+[sub_resource type="RectangleShape2D" id="Rect_79x38"]
+size = Vector2(79, 38)
+
+[sub_resource type="RectangleShape2D" id="Rect_36x20"]
+size = Vector2(36, 20)
+
+[sub_resource type="RectangleShape2D" id="Rect_35x22"]
+size = Vector2(35, 22)
+
+[sub_resource type="RectangleShape2D" id="GalleryTop"]
+resource_local_to_scene = true
+size = Vector2(240, 48)
+
+[sub_resource type="RectangleShape2D" id="S_82x21"]
+size = Vector2(82, 21)
+
+[sub_resource type="RectangleShape2D" id="S_86x29"]
+size = Vector2(86, 29)
+
+[sub_resource type="RectangleShape2D" id="S_69x24"]
+size = Vector2(69, 24)
+
+[sub_resource type="RectangleShape2D" id="Wall_15"]
+resource_local_to_scene = true
+size = Vector2(96, 48)
+
+[sub_resource type="RectangleShape2D" id="Wall_16"]
+resource_local_to_scene = true
+size = Vector2(96, 48)
+
+[sub_resource type="RectangleShape2D" id="Wall_04"]
+resource_local_to_scene = true
+size = Vector2(48, 96)
+
+[sub_resource type="RectangleShape2D" id="Wall_06"]
+resource_local_to_scene = true
+size = Vector2(48, 48)
+
+[sub_resource type="RectangleShape2D" id="Wall_08"]
+resource_local_to_scene = true
+size = Vector2(240, 96)
+
+[sub_resource type="RectangleShape2D" id="Wall_09"]
+resource_local_to_scene = true
+size = Vector2(240, 96)
+
+[sub_resource type="RectangleShape2D" id="S_238x36"]
+size = Vector2(238, 36)
+
+[sub_resource type="RectangleShape2D" id="S_90x35"]
+size = Vector2(90, 35)
+
+[sub_resource type="RectangleShape2D" id="Wall_13"]
+resource_local_to_scene = true
+size = Vector2(48, 48)
+
+[sub_resource type="RectangleShape2D" id="Wall_18"]
+resource_local_to_scene = true
+size = Vector2(240, 96)
+
+[sub_resource type="RectangleShape2D" id="Wall_19"]
+resource_local_to_scene = true
+size = Vector2(240, 96)
+
+[sub_resource type="RectangleShape2D" id="S_80x75"]
+size = Vector2(80, 75)
+
+[sub_resource type="RectangleShape2D" id="S_31x23"]
+size = Vector2(31, 23)
+
+[sub_resource type="RectangleShape2D" id="S_109x19"]
+size = Vector2(109, 19)
+
+[sub_resource type="RectangleShape2D" id="S_127x18"]
+size = Vector2(127, 18)
+
+[sub_resource type="RectangleShape2D" id="Wall_01"]
+resource_local_to_scene = true
+size = Vector2(624, 96)
+
+[sub_resource type="RectangleShape2D" id="Wall_01East"]
+resource_local_to_scene = true
+size = Vector2(624, 96)
+
+[sub_resource type="RectangleShape2D" id="Wall_02"]
+resource_local_to_scene = true
+size = Vector2(48, 384)
+
+[sub_resource type="RectangleShape2D" id="Wall_05"]
+resource_local_to_scene = true
+size = Vector2(48, 240)
+
+[sub_resource type="RectangleShape2D" id="Wall_10"]
+resource_local_to_scene = true
+size = Vector2(48, 192)
+
+[sub_resource type="RectangleShape2D" id="Wall_14"]
+resource_local_to_scene = true
+size = Vector2(48, 144)
+
+[sub_resource type="RectangleShape2D" id="Wall_20"]
+resource_local_to_scene = true
+size = Vector2(48, 96)
+
+[sub_resource type="RectangleShape2D" id="Wall_22"]
+resource_local_to_scene = true
+size = Vector2(624, 96)
+
+[sub_resource type="RectangleShape2D" id="Wall_23"]
+resource_local_to_scene = true
+size = Vector2(624, 96)
+
+[sub_resource type="RectangleShape2D" id="Wall_24"]
+resource_local_to_scene = true
+size = Vector2(1344, 48)
+
+[node name="Manual1f" type="Node2D" unique_id=718675509]
+y_sort_enabled = true
+texture_filter = 1
+script = ExtResource("ground_floor")
+
+[node name="NavLayer" type="TileMapLayer" parent="." unique_id=1787340470]
+z_index = -12
+tile_map_data = PackedByteArray("AAACAAIAAAAAAAAAAAACAAMAAAAAAAAAAAACAAQAAAAAAAAAAAACAAYAAAAAAAAAAAAFAAkAAAAAAAAAAAAGAAkAAAAAAAAAAAAKAAgAAAAAAAAAAAAKAAcAAAAAAAAAAAAKAAUAAAAAAAAAAAAJAAUAAAAAAAAAAAAJAAQAAAAAAAAAAAAJAAMAAAAAAAAAAAAKAAIAAAAAAAAAAAAKAAEAAAAAAAAAAAAIAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAKAAMAAAAAAAAAAAAKAAQAAAAAAAAAAAAIAAcAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAUAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAMAAAAAAAAAAAADAAIAAAAAAAAAAAADAAMAAAAAAAAAAAADAAQAAAAAAAAAAAADAAYAAAAAAAAAAAAEAAgAAAAAAAAAAAAFAAgAAAAAAAAAAAAFAAcAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAUAAAAAAAAAAAAFAAQAAAAAAAAAAAAFAAMAAAAAAAAAAAAGAAMAAAAAAAAAAAAGAAQAAAAAAAAAAAAGAAUAAAAAAAAAAAAGAAYAAAAAAAAAAAAGAAcAAAAAAAAAAAAGAAgAAAAAAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAAAAAAAAAAJAAcAAAAAAAAAAAAHAAUAAAAAAAAAAAAHAAQAAAAAAAAAAAAHAAIAAAAAAAAAAAAIAAIAAAAAAAAAAAAIAAMAAAAAAAAAAAAIAAQAAAAAAAAAAAAIAAUAAAAAAAAAAAABAAIAAAAAAAAAAAABAAMAAAAAAAAAAAABAAQAAAAAAAAAAAABAAYAAAAAAAAAAAABAAcAAAAAAAAAAAABAAgAAAAAAAAAAAAMAAEAAAAAAAAAAAAPAAoAAAAAAAAAAAAMAAoAAAAAAAAAAAANAAoAAAAAAAAAAAAOAAoAAAAAAAAAAAAMAAIAAAAAAAAAAAAMAAMAAAAAAAAAAAAMAAQAAAAAAAAAAAAMAAUAAAAAAAAAAAAMAAYAAAAAAAAAAAAMAAcAAAAAAAAAAAAMAAgAAAAAAAAAAAAMAAkAAAAAAAAAAAANAAEAAAAAAAAAAAAOAAEAAAAAAAAAAAAPAAEAAAAAAAAAAAAPAAIAAAAAAAAAAAAPAAMAAAAAAAAAAAAPAAQAAAAAAAAAAAAPAAUAAAAAAAAAAAAPAAYAAAAAAAAAAAAPAAcAAAAAAAAAAAAPAAgAAAAAAAAAAAAPAAkAAAAAAAAAAAANAAcAAAAAAAAAAAANAAYAAAAAAAAAAAANAAUAAAAAAAAAAAANAAQAAAAAAAAAAAANAAMAAAAAAAAAAAANAAIAAAAAAAAAAAAOAAIAAAAAAAAAAAAOAAMAAAAAAAAAAAAOAAQAAAAAAAAAAAAOAAUAAAAAAAAAAAAOAAYAAAAAAAAAAAAOAAcAAAAAAAAAAAAOAAgAAAAAAAAAAAANAAgAAAAAAAAAAAANAAkAAAAAAAAAAAAOAAkAAAAAAAAAAAAMAAwAAAAAAAAAAAANABAAAAAAAAAAAAAOABAAAAAAAAAAAAANAAwAAAAAAAAAAAAOAAwAAAAAAAAAAAAPAAwAAAAAAAAAAAAPAA0AAAAAAAAAAAAPAA4AAAAAAAAAAAAPAA8AAAAAAAAAAAAMAA0AAAAAAAAAAAAMAA4AAAAAAAAAAAAMAA8AAAAAAAAAAAANAA8AAAAAAAAAAAAOAA8AAAAAAAAAAAAOAA4AAAAAAAAAAAANAA4AAAAAAAAAAAANAA0AAAAAAAAAAAAOAA0AAAAAAAAAAAARAAEAAAAAAAAAAAAWAAYAAAAAAAAAAAAVAAYAAAAAAAAAAAAUAAUAAAAAAAAAAAATAAUAAAAAAAAAAAASAAUAAAAAAAAAAAARAAIAAAAAAAAAAAARAAMAAAAAAAAAAAARAAQAAAAAAAAAAAARAAUAAAAAAAAAAAAaAAEAAAAAAAAAAAAaAAIAAAAAAAAAAAAaAAMAAAAAAAAAAAAaAAQAAAAAAAAAAAAaAAUAAAAAAAAAAAAWAAMAAAAAAAAAAAAWAAIAAAAAAAAAAAAVAAIAAAAAAAAAAAAUAAIAAAAAAAAAAAATAAIAAAAAAAAAAAASAAIAAAAAAAAAAAASAAMAAAAAAAAAAAASAAQAAAAAAAAAAAATAAQAAAAAAAAAAAATAAMAAAAAAAAAAAAUAAMAAAAAAAAAAAAUAAQAAAAAAAAAAAAVAAQAAAAAAAAAAAAVAAMAAAAAAAAAAAAVAAUAAAAAAAAAAAAWAAUAAAAAAAAAAAAWAAQAAAAAAAAAAAAXAAQAAAAAAAAAAAAXAAMAAAAAAAAAAAAXAAIAAAAAAAAAAAAYAAIAAAAAAAAAAAAYAAMAAAAAAAAAAAAYAAQAAAAAAAAAAAAYAAUAAAAAAAAAAAAXAAUAAAAAAAAAAAAZAAUAAAAAAAAAAAAZAAQAAAAAAAAAAAAZAAMAAAAAAAAAAAAZAAIAAAAAAAAAAAAWAAwAAAAAAAAAAAAVAAwAAAAAAAAAAAARAAsAAAAAAAAAAAARAAoAAAAAAAAAAAARAAkAAAAAAAAAAAAUAAgAAAAAAAAAAAAVAAgAAAAAAAAAAAAWAAgAAAAAAAAAAAAXAAgAAAAAAAAAAAAYAAgAAAAAAAAAAAAZAAgAAAAAAAAAAAAaAAgAAAAAAAAAAAAaAAkAAAAAAAAAAAAaAAsAAAAAAAAAAAAWAAkAAAAAAAAAAAAVAAkAAAAAAAAAAAAUAAkAAAAAAAAAAAATAAkAAAAAAAAAAAASAAkAAAAAAAAAAAASAAoAAAAAAAAAAAASAAsAAAAAAAAAAAATAAsAAAAAAAAAAAATAAoAAAAAAAAAAAAUAAoAAAAAAAAAAAAUAAsAAAAAAAAAAAAVAAsAAAAAAAAAAAAVAAoAAAAAAAAAAAAWAAsAAAAAAAAAAAAXAAsAAAAAAAAAAAAYAAsAAAAAAAAAAAAZAAsAAAAAAAAAAAARAA4AAAAAAAAAAAARAA8AAAAAAAAAAAASAA4AAAAAAAAAAAATAA4AAAAAAAAAAAAUAA4AAAAAAAAAAAAVAA4AAAAAAAAAAAAWAA4AAAAAAAAAAAAaAA8AAAAAAAAAAAAZAA8AAAAAAAAAAAAYAA8AAAAAAAAAAAAXAA8AAAAAAAAAAAAWAA8AAAAAAAAAAAAVAA8AAAAAAAAAAAAUAA8AAAAAAAAAAAATAA8AAAAAAAAAAAASAA8AAAAAAAAAAAANAAsAAAAAAAAAAAAOAAsAAAAAAAAAAAALAAQAAAAAAAAAAAALAAUAAAAAAAAAAAAFAAoAAAAAAAAAAAAGAAoAAAAAAAAAAAALAA0AAAAAAAAAAAALAA4AAAAAAAAAAAAQAAMAAAAAAAAAAAAQAAQAAAAAAAAAAAAQAAgAAAAAAAAAAAAQAAkAAAAAAAAAAAAVAAcAAAAAAAAAAAAWAAcAAAAAAAAAAAAVAA0AAAAAAAAAAAAWAA0AAAAAAAAAAAAQAA4AAAAAAAAAAAAQAA8AAAAAAAAAAAANABEAAAAAAAAAAAAOABEAAAAAAAAAAAAHAA4AAAAAAAAAAAAHAA0AAAAAAAAAAAAGAA4AAAAAAAAAAAAGAA0AAAAAAAAAAAAGAAwAAAAAAAAAAAAGAAsAAAAAAAAAAAAFAA8AAAAAAAAAAAAFAA4AAAAAAAAAAAAFAA0AAAAAAAAAAAAFAAwAAAAAAAAAAAAFAAsAAAAAAAAAAAAEAA8AAAAAAAAAAAAEAA4AAAAAAAAAAAAEAA0AAAAAAAAAAAAEAAwAAAAAAAAAAAAEAAsAAAAAAAAAAAADAA8AAAAAAAAAAAADAA4AAAAAAAAAAAAJAA4AAAAAAAAAAAAJAA0AAAAAAAAAAAAIAA4AAAAAAAAAAAAIAA0AAAAAAAAAAAAKAA4AAAAAAAAAAAAKAA0AAAAAAAAAAAAHAAMAAAAAAAAAAAALAAcAAAAAAAAAAAALAAgAAAAAAAAAAAANAPj/AAAAAAAAAAAOAPj/AAAAAAAAAAANAPn/AAAAAAAAAAAOAPn/AAAAAAAAAAANAPr/AAAAAAAAAAAOAPr/AAAAAAAAAAANAPv/AAAAAAAAAAAOAPv/AAAAAAAAAAANAPz/AAAAAAAAAAAOAPz/AAAAAAAAAAANAP3/AAAAAAAAAAAOAP3/AAAAAAAAAAANAP7/AAAAAAAAAAAOAP7/AAAAAAAAAAANAP//AAAAAAAAAAAOAP//AAAAAAAAAAANAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAALAPv/AAAAAAAAAAAMAPv/AAAAAAAAAAAPAPv/AAAAAAAAAAAQAPv/AAAAAAAAAAALAPz/AAAAAAAAAAAMAPz/AAAAAAAAAAAPAPz/AAAAAAAAAAAQAPz/AAAAAAAAAAALAP3/AAAAAAAAAAAMAP3/AAAAAAAAAAAPAP3/AAAAAAAAAAAQAP3/AAAAAAAAAAALAP7/AAAAAAAAAAAMAP7/AAAAAAAAAAAPAP7/AAAAAAAAAAAQAP7/AAAAAAAAAAD7/w4AAAAAAAAAAAD8/w4AAAAAAAAAAAD9/w4AAAAAAAAAAAD+/w4AAAAAAAAAAAD//w4AAAAAAAAAAAAAAA4AAAAAAAAAAAABAA4AAAAAAAAAAAACAA4AAAAAAAAAAAD8/w8AAAAAAAAAAAD9/w8AAAAAAAAAAAD+/w8AAAAAAAAAAAD//w8AAAAAAAAAAAAAAA8AAAAAAAAAAAABAA8AAAAAAAAAAAACAA8AAAAAAAAAAAADAAEAAAAAAAAAAAAJAAEAAAAAAAAAAAAGAAIAAAAAAAAAAAADAAUAAAAAAAAAAAACAAcAAAAAAAAAAAADAAcAAAAAAAAAAAAXAAEAAAAAAAAAAAABAAsAAAAAAAAAAAACAAsAAAAAAAAAAAADAAsAAAAAAAAAAAD6/w4AAAAAAAAAAAA=")
+tile_set = ExtResource("nav")
+
+[node name="星空背景" type="CanvasLayer" parent="." unique_id=2135273786]
+layer = -20
+
+[node name="夜空" type="ColorRect" parent="星空背景" unique_id=1224400258]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0588, 0.0863, 0.149, 1)
+
+[node name="房间" type="Node2D" parent="." unique_id=1660871413]
+editor_description = "按房间布置内墙、地板和陈设。整栋共用的边界在根节点下的「外墙」。"
+y_sort_enabled = true
+
+[node name="月夜营地" type="Node2D" parent="房间" unique_id=717268191]
+editor_description = "西门直通「西侧发射台」，打开「墙与门」调整北门或东门，打开各活动区移动家具。营地南面的矮墙在「外墙/南侧前墙_西段」。"
+y_sort_enabled = true
+position = Vector2(0, 432)
+
+[node name="林间营地" parent="房间/月夜营地" instance=ExtResource("camp_cabin")]
+position = Vector2(0, -432)
+
+[node name="地板" type="TileMapLayer" parent="房间/月夜营地" unique_id=970529227]
+visible = false
+z_index = -10
+tile_map_data = PackedByteArray("AAAHAAYAAgAIAAAAAAAHAAUAAgADAAAAAAAHAAQAAgACAAAAAAAHAAMAAgABAAAAAAAHAAIAAgAFAAAAAAAGAAYAAgAIAAAAAAAGAAUAAgACAAAAAAAGAAQAAgADAAAAAAAGAAMAAgAAAAAAAAAGAAIAAgAFAAAAAAAFAAYAAgAIAAAAAAAFAAUAAgADAAAAAAAFAAQAAgABAAAAAAAFAAMAAgACAAAAAAAFAAIAAgAFAAAAAAAEAAYAAgAIAAAAAAAEAAUAAgACAAAAAAAEAAQAAgABAAAAAAAEAAMAAgABAAAAAAAEAAIAAgAFAAAAAAADAAYAAgAIAAAAAAADAAUAAgADAAAAAAADAAQAAgADAAAAAAADAAMAAgABAAAAAAADAAIAAgAFAAAAAAACAAYAAgAIAAAAAAACAAUAAgADAAAAAAACAAQAAgAAAAAAAAACAAMAAgADAAAAAAACAAIAAgAFAAAAAAABAAYAAgAHAAAAAAABAAUAAgAAAAEAAAABAAQAAgAAAAEAAAABAAMAAgAAAAEAAAABAAIAAgAEAAAAAAAJAAYAAgAIAAAAAAAJAAUAAgADAAAAAAAJAAQAAgADAAAAAAAJAAMAAgABAAAAAAAJAAIAAgAFAAAAAAAIAAYAAgAIAAAAAAAIAAUAAgADAAAAAAAIAAQAAgADAAAAAAAIAAMAAgAAAAAAAAAIAAIAAgAFAAAAAAAKAAYAAgAJAAAAAAAKAAUAAgABAAEAAAAKAAQAAgABAAEAAAAKAAMAAgABAAEAAAAKAAIAAgAGAAAAAAA=")
+tile_set = ExtResource("floors")
+
+[node name="墙与门" type="Node2D" parent="房间/月夜营地" unique_id=2004337239]
+
+[node name="北墙_松林窗" type="StaticBody2D" parent="房间/月夜营地/墙与门" unique_id=1237312165]
+z_index = -7
+position = Vector2(120, 48)
+script = ExtResource("wall_skin")
+finish = 1
+side_runs = 1
+metadata/_edit_group_ = true
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/月夜营地/墙与门/北墙_松林窗" unique_id=666797212]
+shape = SubResource("Wall_11")
+
+[node name="松林窗" type="Sprite2D" parent="房间/月夜营地/墙与门/北墙_松林窗" unique_id=1480331201]
+position = Vector2(-78, -30)
+texture = ExtResource("veranda")
+centered = false
+
+[node name="北墙_行星窗" type="StaticBody2D" parent="房间/月夜营地/墙与门" unique_id=1367216619]
+z_index = -7
+position = Vector2(456, 48)
+script = ExtResource("wall_skin")
+finish = 1
+side_runs = 2
+inner_face_left = true
+metadata/_edit_group_ = true
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/月夜营地/墙与门/北墙_行星窗" unique_id=1675213541]
+shape = SubResource("Wall_12")
+
+[node name="行星窗" type="Sprite2D" parent="房间/月夜营地/墙与门/北墙_行星窗" unique_id=1748796472]
+position = Vector2(-104, -32)
+scale = Vector2(0.86956521739, 0.875)
+texture = ExtResource("planet_window")
+centered = false
+
+[node name="东门_北墙" type="StaticBody2D" parent="房间/月夜营地/墙与门" unique_id=424374129]
+z_index = -7
+position = Vector2(552, 168)
+script = ExtResource("wall_skin")
+profile = 1
+finish = 1
+inner_face_left = true
+door_ends = 2
+metadata/_edit_group_ = true
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/月夜营地/墙与门/东门_北墙" unique_id=247741544]
+shape = SubResource("Wall_17")
+
+[node name="东门_南墙" type="StaticBody2D" parent="房间/月夜营地/墙与门" unique_id=173319147]
+z_index = -7
+position = Vector2(552, 312)
+script = ExtResource("wall_skin")
+profile = 1
+finish = 1
+inner_face_left = true
+door_ends = 1
+metadata/_edit_group_ = true
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/月夜营地/墙与门/东门_南墙" unique_id=1270997390]
+shape = SubResource("Wall_21")
+
+[node name="北门" type="Node2D" parent="房间/月夜营地/墙与门" unique_id=183856555]
+z_index = -5
+position = Vector2(240, 0)
+script = ExtResource("threshold")
+use_room_floor = true
+
+[node name="门楣" type="Node2D" parent="房间/月夜营地/墙与门/北门" unique_id=123998307]
+z_index = 3
+z_as_relative = false
+script = ExtResource("door_lintel")
+
+[node name="Passage" type="Area2D" parent="房间/月夜营地/墙与门/北门/门楣" unique_id=326239407]
+visible = false
+position = Vector2(48, 38)
+collision_layer = 0
+collision_mask = 6
+monitorable = false
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/月夜营地/墙与门/北门/门楣/Passage" unique_id=2039968329]
+shape = SubResource("NorthPassageSensor")
+
+[node name="东门" type="Node2D" parent="房间/月夜营地/墙与门" unique_id=194287936]
+z_index = -5
+position = Vector2(528, 192)
+script = ExtResource("threshold")
+direction = 1
+opening = Vector2i(48, 96)
+
+[node name="地面光影" type="Node2D" parent="房间/月夜营地" unique_id=441899671]
+z_index = -6
+
+[node name="窗光" type="Sprite2D" parent="房间/月夜营地/地面光影" unique_id=374863284]
+position = Vector2(300, 96)
+texture = ExtResource("window_light")
+centered = false
+
+[node name="炉火暖光" type="Sprite2D" parent="房间/月夜营地/地面光影" unique_id=1398975476]
+position = Vector2(24, 114)
+texture = ExtResource("fire_glow")
+centered = false
+
+[node name="篝火区" type="Node2D" parent="房间/月夜营地" unique_id=1196849587]
+y_sort_enabled = true
+
+[node name="星轨仪" type="StaticBody2D" parent="房间/月夜营地/篝火区" unique_id=1742531984]
+position = Vector2(107, 151)
+metadata/_edit_group_ = true
+
+[node name="外观" type="Node2D" parent="房间/月夜营地/篝火区/星轨仪" unique_id=1903032065]
+script = ExtResource("cabin_orrery")
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/月夜营地/篝火区/星轨仪" unique_id=1971513234]
+position = Vector2(0, -12)
+shape = SubResource("Cabin_78x30")
+
+[node name="落地阴影" type="Node2D" parent="房间/月夜营地/篝火区/星轨仪" unique_id=603179145]
+z_index = -4
+z_as_relative = false
+position = Vector2(0, -6)
+script = ExtResource("foot_shadow")
+footprint = Vector2i(70, 28)
+
+[node name="棉花糖罐" type="StaticBody2D" parent="房间/月夜营地/篝火区" unique_id=2121775677]
+position = Vector2(182, 175)
+metadata/_edit_group_ = true
+
+[node name="外观" type="Sprite2D" parent="房间/月夜营地/篝火区/棉花糖罐" unique_id=176453981]
+position = Vector2(-19, -50)
+texture = ExtResource("marshmallow_tin")
+centered = false
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/月夜营地/篝火区/棉花糖罐" unique_id=50269334]
+position = Vector2(-1, -9)
+shape = SubResource("Rect_30x19")
+
+[node name="落地阴影" type="Node2D" parent="房间/月夜营地/篝火区/棉花糖罐" unique_id=1408125757]
+z_index = -4
+z_as_relative = false
+position = Vector2(0, -5)
+script = ExtResource("foot_shadow")
+footprint = Vector2i(29, 12)
+
+[node name="吊壶" type="StaticBody2D" parent="房间/月夜营地/篝火区" unique_id=1981727775]
+position = Vector2(82, 236)
+metadata/_edit_group_ = true
+
+[node name="外观" type="Sprite2D" parent="房间/月夜营地/篝火区/吊壶" unique_id=273696657]
+position = Vector2(-18, -82)
+texture = ExtResource("hanging_kettle")
+centered = false
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/月夜营地/篝火区/吊壶" unique_id=1805259958]
+position = Vector2(0, -13)
+shape = SubResource("Rect_18x19")
+
+[node name="落地阴影" type="Node2D" parent="房间/月夜营地/篝火区/吊壶" unique_id=134012666]
+z_index = -4
+z_as_relative = false
+position = Vector2(2, -5)
+script = ExtResource("foot_shadow")
+footprint = Vector2i(29, 14)
+
+[node name="摇椅" type="StaticBody2D" parent="房间/月夜营地/篝火区" unique_id=632348006]
+position = Vector2(-240, 321)
+metadata/_edit_group_ = true
+
+[node name="外观" type="Sprite2D" parent="房间/月夜营地/篝火区/摇椅" unique_id=2023192295]
+position = Vector2(-38, -66)
+texture = ExtResource("rocking_chair")
+centered = false
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/月夜营地/篝火区/摇椅" unique_id=1761265066]
+position = Vector2(0, -12)
+shape = SubResource("Rect_61x29")
+
+[node name="落地阴影" type="Node2D" parent="房间/月夜营地/篝火区/摇椅" unique_id=1603411508]
+z_index = -4
+z_as_relative = false
+position = Vector2(0, -6)
+script = ExtResource("foot_shadow")
+footprint = Vector2i(58, 18)
+
+[node name="转动星轨" parent="房间/月夜营地/篝火区/星轨仪" instance=ExtResource("3_5o4ma")]
+position = Vector2(12,-30)
+action = 3
+prompt_text = ""
+metadata/wing_label = "转动星轨仪"
+metadata/wing_room = "西侧发射台"
+
+[node name="火塘" type="Node2D" parent="房间/月夜营地/篝火区" unique_id=10209801]
+position = Vector2(144, 219)
+
+[node name="篝火" parent="房间/月夜营地/篝火区/火塘" unique_id=1985134220 instance=ExtResource("fire_scene")]
+position = Vector2(0, -27)
+
+[node name="落地阴影" type="Node2D" parent="房间/月夜营地/篝火区/火塘" unique_id=1809083279]
+z_index = -4
+z_as_relative = false
+position = Vector2(0, -5)
+script = ExtResource("foot_shadow")
+footprint = Vector2i(80, 25)
+
+[node name="观星区" type="Node2D" parent="房间/月夜营地" unique_id=2146809765]
+y_sort_enabled = true
+
+[node name="日志终端" type="StaticBody2D" parent="房间/月夜营地/观星区" unique_id=465330872]
+position = Vector2(383, 161)
+metadata/_edit_group_ = true
+
+[node name="外观" type="Node2D" parent="房间/月夜营地/观星区/日志终端" unique_id=782830878]
+script = ExtResource("cabin_recorder")
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/月夜营地/观星区/日志终端" unique_id=741578964]
+position = Vector2(0, -32)
+shape = SubResource("Cabin_80x66")
+
+[node name="查看日志" parent="房间/月夜营地/观星区/日志终端" unique_id=259719348 instance=ExtResource("3_5o4ma")]
+position = Vector2(-12, -21)
+action = 1
+say_text = "埃斯科信号镜日志
+第48天：还是没有听到碎空星的瑞拜克弹奏的班卓琴声。
+我肯定他平安无事，不过我要听到音乐的声音才能放下心来。"
+prompt_text = ""
+metadata/wing_label = "翻阅信号镜日志"
+metadata/wing_room = "西侧发射台"
+
+[node name="落地阴影" type="Node2D" parent="房间/月夜营地/观星区/日志终端" unique_id=1033937015]
+z_index = -4
+z_as_relative = false
+position = Vector2(0, -7)
+script = ExtResource("foot_shadow")
+footprint = Vector2i(65, 22)
+
+[node name="信号镜" type="StaticBody2D" parent="房间/月夜营地/观星区" unique_id=470775074]
+position = Vector2(470, 163)
+metadata/_edit_group_ = true
+
+[node name="外观" type="Node2D" parent="房间/月夜营地/观星区/信号镜" unique_id=1518966778]
+script = ExtResource("cabin_receiver")
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/月夜营地/观星区/信号镜" unique_id=1685584584]
+position = Vector2(4, -34)
+shape = SubResource("Cabin_102x66")
+
+[node name="Observe" parent="房间/月夜营地/观星区/信号镜" unique_id=1252238662 node_paths=PackedStringArray("agent") instance=ExtResource("3_5o4ma")]
+position = Vector2(10, -20)
+agent = NodePath("../Stargazing")
+prompt_text = ""
+metadata/wing_label = "架起信号镜"
+metadata/wing_room = "西侧发射台"
+
+[node name="Stargazing" type="CanvasLayer" parent="房间/月夜营地/观星区/信号镜" unique_id=745747330]
+script = ExtResource("9_stargazing")
+
+[node name="落地阴影" type="Node2D" parent="房间/月夜营地/观星区/信号镜" unique_id=438150460]
+z_index = -4
+z_as_relative = false
+position = Vector2(0, -5)
+script = ExtResource("foot_shadow")
+footprint = Vector2i(80, 22)
+
+[node name="帐篷区" type="Node2D" parent="房间/月夜营地" unique_id=1029568027]
+y_sort_enabled = true
+
+[node name="帐篷" type="StaticBody2D" parent="房间/月夜营地/帐篷区" unique_id=158748013]
+position = Vector2(330, 325)
+metadata/_edit_group_ = true
+
+[node name="外观" type="Node2D" parent="房间/月夜营地/帐篷区/帐篷" unique_id=915764733]
+script = ExtResource("canvas_bay")
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/月夜营地/帐篷区/帐篷" unique_id=1607266342]
+position = Vector2(2, -16)
+shape = SubResource("Rect_104x40")
+
+[node name="落地阴影" type="Node2D" parent="房间/月夜营地/帐篷区/帐篷" unique_id=1158598284]
+z_index = -4
+z_as_relative = false
+position = Vector2(2, -7)
+script = ExtResource("foot_shadow")
+footprint = Vector2i(106, 27)
+
+[node name="帐灯" parent="房间/月夜营地/帐篷区/帐篷" instance=ExtResource("3_5o4ma")]
+position = Vector2(-29,-39)
+action = 3
+prompt_text = ""
+metadata/wing_label = "熄灯"
+metadata/wing_room = "西侧发射台"
+
+[node name="起居室" type="Node2D" parent="房间" unique_id=107557859]
+y_sort_enabled = true
+
+[node name="地板" type="TileMapLayer" parent="房间/起居室" unique_id=993536854]
+self_modulate = Color(0.86, 0.83, 0.8, 1)
+z_index = -10
+tile_map_data = PackedByteArray("AAACAAEAAQABAAsAAAAKAAkAAQABAAsAAAACAAIAAQABAAsAAAACAAMAAQABAAsAAAACAAQAAQABAAsAAAACAAUAAQABAAsAAAACAAYAAQABAAsAAAACAAcAAQABAAsAAAACAAgAAQABAAsAAAACAAkAAQABAAsAAAADAAkAAQABAAsAAAAEAAkAAQABAAsAAAAHAAkAAQABAAsAAAAIAAkAAQABAAsAAAAJAAkAAQABAAsAAAAKAAUAAQABAAsAAAAJAAUAAQABAAsAAAAJAAQAAQABAAsAAAAJAAMAAQABAAsAAAAJAAIAAQABAAsAAAAKAAIAAQABAAsAAAAKAAEAAQABAAsAAAAJAAEAAQABAAsAAAAIAAEAAQABAAsAAAAHAAEAAQABAAsAAAAGAAEAAQABAAsAAAAFAAEAAQABAAsAAAAEAAEAAQABAAsAAAADAAEAAQABAAsAAAAKAAMAAQABAAsAAAAKAAQAAQABAAsAAAAEAAcAAQABAAsAAAAEAAYAAQABAAsAAAAEAAUAAQABAAsAAAAEAAQAAQABAAsAAAAEAAMAAQABAAsAAAAEAAIAAQABAAsAAAADAAIAAQABAAsAAAADAAMAAQABAAsAAAADAAQAAQABAAsAAAADAAUAAQABAAsAAAADAAYAAQABAAsAAAADAAcAAQABAAsAAAADAAgAAQABAAsAAAAEAAgAAQABAAsAAAAFAAgAAQABAAsAAAAFAAcAAQABAAsAAAAFAAYAAQABAAsAAAAFAAUAAQABAAsAAAAFAAQAAQABAAsAAAAFAAMAAQABAAsAAAAFAAIAAQABAAsAAAAGAAIAAQABAAsAAAAGAAMAAQABAAsAAAAGAAQAAQABAAsAAAAGAAUAAQABAAsAAAAGAAYAAQABAAsAAAAGAAcAAQABAAsAAAAGAAgAAQABAAsAAAAHAAUAAQABAAsAAAAHAAQAAQABAAsAAAAHAAMAAQABAAsAAAAHAAIAAQABAAsAAAAIAAIAAQABAAsAAAAIAAMAAQABAAsAAAAIAAQAAQABAAsAAAAIAAUAAQABAAsAAAABAAEAAQABAAsAAAABAAIAAQABAAsAAAABAAMAAQABAAsAAAABAAQAAQABAAsAAAABAAUAAQABAAsAAAABAAYAAQABAAsAAAABAAcAAQABAAsAAAABAAgAAQABAAsAAAABAAkAAQABAAsAAAAFAAkAAQABAAsAAAAGAAkAAQABAAsAAAAFAAoAAQABAAsAAAAGAAoAAQABAAsAAAA=")
+tile_set = ExtResource("floors")
+
+[node name="墙与门" type="Node2D" parent="房间/起居室" unique_id=1359535999]
+
+[node name="东墙_北段" type="StaticBody2D" parent="房间/起居室/墙与门" unique_id=1936957344]
+z_index = -7
+position = Vector2(552, 120)
+script = ExtResource("wall_skin")
+profile = 1
+inner_face_left = true
+door_ends = 2
+metadata/_edit_group_ = true
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/起居室/墙与门/东墙_北段" unique_id=162655915]
+shape = SubResource("Wall_03")
+
+[node name="西信廊_横墙" type="StaticBody2D" parent="房间/起居室/墙与门" unique_id=884400211]
+z_index = -7
+position = Vector2(456, 312)
+script = ExtResource("wall_skin")
+profile = 3
+side_runs = 1
+inner_face_left = true
+metadata/_edit_group_ = true
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/起居室/墙与门/西信廊_横墙" unique_id=884400212]
+shape = SubResource("GalleryTop")
+
+[node name="东墙_南段" type="StaticBody2D" parent="房间/起居室/墙与门" unique_id=1561722552]
+z_index = -7
+position = Vector2(360, 384)
+script = ExtResource("wall_skin")
+profile = 1
+inner_face_left = true
+metadata/_edit_group_ = true
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/起居室/墙与门/东墙_南段" unique_id=596905229]
+shape = SubResource("Wall_07")
+
+[node name="东门" type="Node2D" parent="房间/起居室/墙与门" unique_id=685801386]
+z_index = -5
+position = Vector2(528, 192)
+script = ExtResource("threshold")
+direction = 1
+opening = Vector2i(48, 96)
+
+[node name="陈设" type="Node2D" parent="房间/起居室" unique_id=1468035828]
+y_sort_enabled = true
+
+[node name="泉水钵" type="StaticBody2D" parent="房间/起居室/陈设" unique_id=1363590873]
+position = Vector2(144, 420)
+metadata/_edit_group_ = true
+
+[node name="外观" type="Sprite2D" parent="房间/起居室/陈设/泉水钵" unique_id=1170525567]
+position = Vector2(-48, -84)
+texture = ExtResource("spring_basin")
+centered = false
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/起居室/陈设/泉水钵" unique_id=1964403930]
+position = Vector2(0, -13)
+shape = SubResource("Rect_79x38")
+
+[node name="落地阴影" type="Node2D" parent="房间/起居室/陈设/泉水钵" unique_id=83664358]
+z_index = -4
+z_as_relative = false
+position = Vector2(0, -8)
+script = ExtResource("foot_shadow")
+footprint = Vector2i(76, 27)
+
+[node name="矮凳" type="StaticBody2D" parent="房间/起居室/陈设" unique_id=174268252]
+position = Vector2(216, 377)
+metadata/_edit_group_ = true
+
+[node name="外观" type="Sprite2D" parent="房间/起居室/陈设/矮凳" unique_id=1980440397]
+position = Vector2(-24, -41)
+texture = ExtResource("wooden_stool")
+centered = false
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/起居室/陈设/矮凳" unique_id=1172356670]
+position = Vector2(0, -10)
+shape = SubResource("Rect_36x20")
+
+[node name="落地阴影" type="Node2D" parent="房间/起居室/陈设/矮凳" unique_id=1513425605]
+z_index = -4
+z_as_relative = false
+position = Vector2(0, -4)
+script = ExtResource("foot_shadow")
+footprint = Vector2i(33, 14)
+
+[node name="盆栽" type="StaticBody2D" parent="房间/起居室/陈设" unique_id=1541333674]
+position = Vector2(456, 136)
+metadata/_edit_group_ = true
+
+[node name="外观" type="Sprite2D" parent="房间/起居室/陈设/盆栽" unique_id=1380316170]
+position = Vector2(-24, -88)
+texture = ExtResource("moss_fern")
+centered = false
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/起居室/陈设/盆栽" unique_id=1899933324]
+position = Vector2(0, -12)
+shape = SubResource("Rect_35x22")
+
+[node name="落地阴影" type="Node2D" parent="房间/起居室/陈设/盆栽" unique_id=412479215]
+z_index = -4
+z_as_relative = false
+position = Vector2(0, -6)
+script = ExtResource("foot_shadow")
+footprint = Vector2i(32, 18)
+
+[node name="建筑细部" type="Node2D" parent="房间/起居室" unique_id=147890029]
+y_sort_enabled = true
+
+[node name="窗边木台" type="Node2D" parent="房间/起居室/建筑细部" unique_id=1633602687]
+z_index = -8
+position = Vector2(48, 48)
+script = ExtResource("floor_joinery")
+
+[node name="起居室拱窗" type="Node2D" parent="房间/起居室/建筑细部" unique_id=99185990]
+z_index = -5
+position = Vector2(178, -29)
+script = ExtResource("night_window")
+aperture = Vector2i(136, 64)
+
+[node name="壁灯光" type="Sprite2D" parent="房间/起居室/建筑细部" unique_id=805050611]
+self_modulate = Color(0.82, 0.77, 0.68, 1)
+z_index = -5
+position = Vector2(322, -29)
+texture = ExtResource("lantern_glow")
+centered = false
+
+[node name="壁灯" type="Sprite2D" parent="房间/起居室/建筑细部" unique_id=2027859315]
+z_index = -5
+position = Vector2(362, -20)
+texture = ExtResource("lantern")
+centered = false
+
+[node name="窗台书架" type="StaticBody2D" parent="房间/起居室/建筑细部" unique_id=1426458769]
+position = Vector2(104, 78)
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/起居室/建筑细部/窗台书架" unique_id=612933185]
+position = Vector2(0, -10.5)
+shape = SubResource("S_82x21")
+
+[node name="落地阴影" type="Node2D" parent="房间/起居室/建筑细部/窗台书架" unique_id=79472814]
+z_index = -4
+z_as_relative = false
+position = Vector2(0, -7)
+script = ExtResource("foot_shadow")
+footprint = Vector2i(82, 19)
+
+[node name="书格" type="Sprite2D" parent="房间/起居室/建筑细部/窗台书架" unique_id=1113763757]
+self_modulate = Color(0.88, 0.84, 0.78, 1)
+position = Vector2(-48, -102)
+texture = ExtResource("living")
+centered = false
+region_enabled = true
+region_rect = Rect2(480, 1170, 96, 102)
+
+[node name="窗边长椅" type="StaticBody2D" parent="房间/起居室/建筑细部" unique_id=521887022]
+position = Vector2(249, 125)
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/起居室/建筑细部/窗边长椅" unique_id=1739197794]
+position = Vector2(0, -14.5)
+shape = SubResource("S_86x29")
+
+[node name="落地阴影" type="Node2D" parent="房间/起居室/建筑细部/窗边长椅" unique_id=675279562]
+z_index = -4
+z_as_relative = false
+position = Vector2(0, -10)
+script = ExtResource("foot_shadow")
+footprint = Vector2i(86, 27)
+
+[node name="软垫座" type="Sprite2D" parent="房间/起居室/建筑细部/窗边长椅" unique_id=487484032]
+self_modulate = Color(0.87, 0.77, 0.75, 1)
+position = Vector2(-48, -77)
+texture = ExtResource("commons")
+centered = false
+region_enabled = true
+region_rect = Rect2(288, 528, 96, 78)
+
+[node name="水钵边几" type="StaticBody2D" parent="房间/起居室/建筑细部" unique_id=853736742]
+position = Vector2(113, 288)
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/起居室/建筑细部/水钵边几" unique_id=1555130574]
+position = Vector2(0, -12)
+shape = SubResource("S_69x24")
+
+[node name="落地阴影" type="Node2D" parent="房间/起居室/建筑细部/水钵边几" unique_id=571490773]
+z_index = -4
+z_as_relative = false
+position = Vector2(0, -8)
+script = ExtResource("foot_shadow")
+footprint = Vector2i(69, 22)
+
+[node name="木案" type="Sprite2D" parent="房间/起居室/建筑细部/水钵边几" unique_id=459782146]
+self_modulate = Color(0.88, 0.84, 0.78, 1)
+position = Vector2(-45, -45)
+texture = ExtResource("tea")
+centered = false
+region_enabled = true
+region_rect = Rect2(243, 171, 90, 42)
+
+[node name="茶壶" type="Sprite2D" parent="房间/起居室/建筑细部/水钵边几" unique_id=158267333]
+self_modulate = Color(0.88, 0.84, 0.78, 1)
+position = Vector2(-18, -65)
+texture = ExtResource("tea")
+centered = false
+region_enabled = true
+region_rect = Rect2(537, 171, 30, 39)
+
+[node name="窗光与墙根投影" type="Node2D" parent="房间/起居室/建筑细部" unique_id=778447747]
+z_index = -6
+position = Vector2(48, 48)
+script = ExtResource("room_light")
+extent = Vector2i(480, 384)
+east_return = Vector2i(240, 192)
+window_x = 134
+glass_width = 126
+
+[node name="中央走廊" type="Node2D" parent="房间" unique_id=401992058]
+y_sort_enabled = true
+position = Vector2(576, 0)
+
+[node name="地板" type="TileMapLayer" parent="房间/中央走廊" unique_id=2127574505]
+self_modulate = Color(0.67, 0.59, 0.54, 1)
+z_index = -10
+tile_map_data = PackedByteArray("AAAAAAEAAQABAAsAAAADAAoAAQABAAsAAAAAAAoAAQABAAsAAAABAAoAAQABAAsAAAACAAoAAQABAAsAAAAAAAIAAQABAAsAAAAAAAMAAQABAAsAAAAAAAQAAQABAAsAAAAAAAUAAQABAAsAAAAAAAYAAQABAAsAAAAAAAcAAQABAAsAAAAAAAgAAQABAAsAAAAAAAkAAQABAAsAAAABAAEAAQABAAsAAAACAAEAAQABAAsAAAADAAEAAQABAAsAAAADAAIAAQABAAsAAAADAAMAAQABAAsAAAADAAQAAQABAAsAAAADAAUAAQABAAsAAAADAAYAAQABAAsAAAADAAcAAQABAAsAAAADAAgAAQABAAsAAAADAAkAAQABAAsAAAABAAcAAQABAAsAAAABAAYAAQABAAsAAAABAAUAAQABAAsAAAABAAQAAQABAAsAAAABAAMAAQABAAsAAAABAAIAAQABAAsAAAACAAIAAQABAAsAAAACAAMAAQABAAsAAAACAAQAAQABAAsAAAACAAUAAQABAAsAAAACAAYAAQABAAsAAAACAAcAAQABAAsAAAACAAgAAQABAAsAAAABAAgAAQABAAsAAAABAAkAAQABAAsAAAACAAkAAQABAAsAAAAAAAwAAQABAAsAAAADABAAAQABAAsAAAAAABAAAQABAAsAAAABABAAAQABAAsAAAACABAAAQABAAsAAAABAAwAAQABAAsAAAACAAwAAQABAAsAAAADAAwAAQABAAsAAAADAA0AAQABAAsAAAADAA4AAQABAAsAAAADAA8AAQABAAsAAAAAAA0AAQABAAsAAAAAAA4AAQABAAsAAAAAAA8AAQABAAsAAAABAA8AAQABAAsAAAACAA8AAQABAAsAAAACAA4AAQABAAsAAAABAA4AAQABAAsAAAABAA0AAQABAAsAAAACAA0AAQABAAsAAAABAAsAAQAJACEAAAACAAsAAQAJACEAAAD//wQAAQAJACEAAAD//wUAAQAJACEAAAD//w0AAQAJACEAAAD//w4AAQAJACEAAAAEAAMAAQAJACEAAAAEAAQAAQAJACEAAAAEAAgAAQAJACEAAAAEAAkAAQAJACEAAAAEAA4AAQAJACEAAAAEAA8AAQAJACEAAAABABEAAQAJACEAAAACABEAAQAJACEAAAD8/wcAAQABAAsAAAD8/wgAAQABAAsAAAD9/wcAAQABAAsAAAD9/wgAAQABAAsAAAD+/wcAAQABAAsAAAD+/wgAAQABAAsAAAD//wcAAQABAAsAAAD//wgAAQABAAsAAAA=")
+tile_set = ExtResource("floors")
+
+[node name="墙与门" type="Node2D" parent="房间/中央走廊" unique_id=112123849]
+
+[node name="玄关隔墙_西" type="StaticBody2D" parent="房间/中央走廊/墙与门" unique_id=35368380]
+z_index = -7
+position = Vector2(0, 552)
+script = ExtResource("wall_skin")
+profile = 3
+side_runs = 1
+inner_face_left = true
+metadata/_edit_group_ = true
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/中央走廊/墙与门/玄关隔墙_西" unique_id=917978392]
+shape = SubResource("Wall_15")
+
+[node name="玄关隔墙_东" type="StaticBody2D" parent="房间/中央走廊/墙与门" unique_id=2064359849]
+z_index = -7
+position = Vector2(192, 552)
+script = ExtResource("wall_skin")
+profile = 3
+side_runs = 2
+metadata/_edit_group_ = true
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/中央走廊/墙与门/玄关隔墙_东" unique_id=1567836296]
+shape = SubResource("Wall_16")
+
+[node name="玄关门" type="Node2D" parent="房间/中央走廊/墙与门" unique_id=874010172]
+z_index = -5
+position = Vector2(48, 528)
+script = ExtResource("threshold")
+opening = Vector2i(96, 48)
+
+[node name="入户台阶" type="Node2D" parent="房间/中央走廊/墙与门" unique_id=1966873923]
+z_index = -5
+position = Vector2(48, 768)
+script = ExtResource("threshold")
+direction = 2
+
+[node name="建筑细部" type="Node2D" parent="房间/中央走廊" unique_id=264038910]
+y_sort_enabled = true
+
+[node name="西信廊" type="Node2D" parent="房间/中央走廊/建筑细部" unique_id=884400213]
+z_index = -5
+position = Vector2(-120, 315)
+script = ExtResource("gallery")
+
+[node name="Read" parent="房间/中央走廊/建筑细部/西信廊" unique_id=884400214 instance=ExtResource("3_5o4ma")]
+position = Vector2(0, -6)
+prompt_text = ""
+
+[node name="廊灯光" type="Sprite2D" parent="房间/中央走廊/建筑细部/西信廊" unique_id=884400215]
+position = Vector2(93, -1)
+texture = ExtResource("lantern_glow")
+self_modulate = Color(1, 0.87, 0.7, 0.8)
+
+[node name="廊灯" type="Sprite2D" parent="房间/中央走廊/建筑细部/西信廊" unique_id=884400216]
+position = Vector2(93, -7)
+texture = ExtResource("lantern")
+
+[node name="壁灯光" type="Sprite2D" parent="房间/中央走廊/建筑细部" unique_id=277305276]
+self_modulate = Color(0.82, 0.77, 0.68, 1)
+z_index = -5
+position = Vector2(-133, -145)
+texture = ExtResource("lantern_glow")
+centered = false
+
+[node name="壁灯" type="Sprite2D" parent="房间/中央走廊/建筑细部" unique_id=885072997]
+z_index = -5
+position = Vector2(-88, -130)
+texture = ExtResource("lantern")
+centered = false
+
+[node name="窗光与墙根投影" type="Node2D" parent="房间/中央走廊/建筑细部" unique_id=1388138117]
+z_index = -6
+position = Vector2(0, 48)
+script = ExtResource("room_light")
+extent = Vector2i(192, 480)
+west_opening = Vector2i(288, 384)
+window_x = -1
+glass_width = 50
+
+[node name="厨房" type="Node2D" parent="房间" unique_id=591439386]
+y_sort_enabled = true
+position = Vector2(816, 0)
+
+[node name="地板" type="TileMapLayer" parent="房间/厨房" unique_id=847435514]
+self_modulate = Color(0.81, 0.77, 0.7, 1)
+z_index = -10
+tile_map_data = PackedByteArray("AAAAAAEAAQAJAAwAAAAJAAYAAQAJAAwAAAAIAAYAAQAJAAwAAAAHAAYAAQAJAAwAAAAGAAYAAQAJAAwAAAAFAAYAAQAJAAwAAAAEAAYAAQAJAAwAAAADAAYAAQAJAAwAAAADAAUAAQAJAAwAAAACAAUAAQAJAAwAAAABAAUAAQAJAAwAAAABAAYAAQAJAAwAAAAAAAYAAQAJAAwAAAACAAYAAQAJAAwAAAAAAAIAAQAJAAwAAAAAAAMAAQAJAAwAAAAAAAQAAQAJAAwAAAAAAAUAAQAJAAwAAAABAAEAAQAJAAwAAAACAAEAAQAJAAwAAAADAAEAAQAJAAwAAAAEAAEAAQAJAAwAAAAFAAEAAQAJAAwAAAAGAAEAAQAJAAwAAAAHAAEAAQAJAAwAAAAIAAEAAQAJAAwAAAAJAAEAAQAJAAwAAAAJAAIAAQAJAAwAAAAJAAMAAQAJAAwAAAAJAAQAAQAJAAwAAAAJAAUAAQAJAAwAAAAFAAMAAQAJAAwAAAAFAAIAAQAJAAwAAAAEAAIAAQAJAAwAAAADAAIAAQAJAAwAAAACAAIAAQAJAAwAAAABAAIAAQAJAAwAAAABAAMAAQAJAAwAAAABAAQAAQAJAAwAAAACAAQAAQAJAAwAAAACAAMAAQAJAAwAAAADAAMAAQAJAAwAAAADAAQAAQAJAAwAAAAEAAQAAQAJAAwAAAAEAAMAAQAJAAwAAAAEAAUAAQAJAAwAAAAFAAUAAQAJAAwAAAAFAAQAAQAJAAwAAAAGAAQAAQAJAAwAAAAGAAMAAQAJAAwAAAAGAAIAAQAJAAwAAAAHAAIAAQAJAAwAAAAHAAMAAQAJAAwAAAAHAAQAAQAJAAwAAAAHAAUAAQAJAAwAAAAGAAUAAQAJAAwAAAAIAAUAAQAJAAwAAAAIAAQAAQAJAAwAAAAIAAMAAQAJAAwAAAAIAAIAAQAJAAwAAAAEAAcAAQAJACEAAAAFAAcAAQAJACEAAAA=")
+tile_set = ExtResource("floors")
+
+[node name="墙与门" type="Node2D" parent="房间/厨房" unique_id=954072714]
+
+[node name="西墙_北段" type="StaticBody2D" parent="房间/厨房/墙与门" unique_id=385479048]
+z_index = -7
+position = Vector2(-24, 96)
+script = ExtResource("wall_skin")
+profile = 1
+door_ends = 2
+metadata/_edit_group_ = true
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/厨房/墙与门/西墙_北段" unique_id=821246546]
+shape = SubResource("Wall_04")
+
+[node name="西墙_南段" type="StaticBody2D" parent="房间/厨房/墙与门" unique_id=1152012635]
+z_index = -7
+position = Vector2(-24, 264)
+script = ExtResource("wall_skin")
+profile = 1
+door_ends = 1
+metadata/_edit_group_ = true
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/厨房/墙与门/西墙_南段" unique_id=469570850]
+shape = SubResource("Wall_06")
+
+[node name="南墙_西段" type="StaticBody2D" parent="房间/厨房/墙与门" unique_id=8786495]
+z_index = -7
+position = Vector2(72, 336)
+script = ExtResource("wall_skin")
+finish = 2
+side_runs = 1
+door_ends = 2
+metadata/_edit_group_ = true
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/厨房/墙与门/南墙_西段" unique_id=242439906]
+shape = SubResource("Wall_08")
+
+[node name="南墙_东段" type="StaticBody2D" parent="房间/厨房/墙与门" unique_id=1086189011]
+z_index = -7
+position = Vector2(408, 336)
+script = ExtResource("wall_skin")
+finish = 2
+side_runs = 2
+inner_face_left = true
+metadata/_edit_group_ = true
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/厨房/墙与门/南墙_东段" unique_id=877007110]
+shape = SubResource("Wall_09")
+
+[node name="西门" type="Node2D" parent="房间/厨房/墙与门" unique_id=1028170850]
+z_index = -5
+position = Vector2(-48, 144)
+script = ExtResource("threshold")
+direction = 1
+opening = Vector2i(48, 96)
+
+[node name="建筑细部" type="Node2D" parent="房间/厨房" unique_id=1873868502]
+y_sort_enabled = true
+
+[node name="厨房拱窗" type="Node2D" parent="房间/厨房/建筑细部" unique_id=123181558]
+z_index = -5
+position = Vector2(182, -29)
+script = ExtResource("night_window")
+aperture = Vector2i(102, 64)
+
+[node name="壁灯光" type="Sprite2D" parent="房间/厨房/建筑细部" unique_id=1384029140]
+self_modulate = Color(0.82, 0.77, 0.68, 1)
+z_index = -5
+position = Vector2(362, -25)
+texture = ExtResource("lantern_glow")
+centered = false
+
+[node name="壁灯" type="Sprite2D" parent="房间/厨房/建筑细部" unique_id=693991747]
+z_index = -5
+position = Vector2(402, -16)
+texture = ExtResource("lantern")
+centered = false
+
+[node name="水槽与案台" type="StaticBody2D" parent="房间/厨房/建筑细部" unique_id=1957742709]
+position = Vector2(168, 92)
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/厨房/建筑细部/水槽与案台" unique_id=1815873849]
+position = Vector2(0, -18)
+shape = SubResource("S_238x36")
+
+[node name="落地阴影" type="Node2D" parent="房间/厨房/建筑细部/水槽与案台" unique_id=299681497]
+z_index = -4
+z_as_relative = false
+position = Vector2(0, -12)
+script = ExtResource("foot_shadow")
+footprint = Vector2i(238, 34)
+
+[node name="木作案柜" type="Node2D" parent="房间/厨房/建筑细部/水槽与案台" unique_id=1776746749]
+script = ExtResource("fitted_cabinet")
+width = 240
+
+[node name="水槽" type="Sprite2D" parent="房间/厨房/建筑细部/水槽与案台" unique_id=9842131]
+self_modulate = Color(0.83, 0.89, 0.86, 1)
+position = Vector2(-105, -86)
+texture = ExtResource("kitch")
+centered = false
+region_enabled = true
+region_rect = Rect2(399, 339, 72, 42)
+
+[node name="陶杯" type="Sprite2D" parent="房间/厨房/建筑细部/水槽与案台" unique_id=1147709926]
+self_modulate = Color(0.88, 0.84, 0.78, 1)
+position = Vector2(63, -68)
+texture = ExtResource("kitch")
+centered = false
+region_enabled = true
+region_rect = Rect2(633, 360, 21, 24)
+
+[node name="炉灶" type="StaticBody2D" parent="房间/厨房/建筑细部" unique_id=1543030723]
+position = Vector2(375, 94)
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/厨房/建筑细部/炉灶" unique_id=959330414]
+position = Vector2(0, -17.5)
+shape = SubResource("S_90x35")
+
+[node name="落地阴影" type="Node2D" parent="房间/厨房/建筑细部/炉灶" unique_id=354709277]
+z_index = -4
+z_as_relative = false
+position = Vector2(0, -12)
+script = ExtResource("foot_shadow")
+footprint = Vector2i(90, 33)
+
+[node name="烤炉" type="Sprite2D" parent="房间/厨房/建筑细部/炉灶" unique_id=1570238993]
+self_modulate = Color(0.88, 0.84, 0.78, 1)
+position = Vector2(-48, -84)
+texture = ExtResource("kitch")
+centered = false
+region_enabled = true
+region_rect = Rect2(384, 534, 48, 84)
+
+[node name="置物柜" type="Sprite2D" parent="房间/厨房/建筑细部/炉灶" unique_id=584816714]
+self_modulate = Color(0.88, 0.84, 0.78, 1)
+position = Vector2(0, -45)
+texture = ExtResource("kitch")
+centered = false
+region_enabled = true
+region_rect = Rect2(192, 336, 48, 45)
+
+[node name="厨具架" type="Sprite2D" parent="房间/厨房/建筑细部" unique_id=1764326679]
+self_modulate = Color(0.85, 0.82, 0.74, 1)
+z_index = -5
+position = Vector2(40, -21)
+texture = ExtResource("commons")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 2620, 144, 64)
+
+[node name="窗光与墙根投影" type="Node2D" parent="房间/厨房/建筑细部" unique_id=314219615]
+z_index = -6
+position = Vector2(0, 48)
+script = ExtResource("room_light")
+extent = Vector2i(480, 240)
+window_x = 176
+glass_width = 98
+
+[node name="餐厅" type="Node2D" parent="房间" unique_id=1720666625]
+y_sort_enabled = true
+position = Vector2(816, 384)
+
+[node name="地板" type="TileMapLayer" parent="房间/餐厅" unique_id=344499660]
+self_modulate = Color(0.88, 0.84, 0.83, 1)
+z_index = -10
+tile_map_data = PackedByteArray("AAAAAAAAAQAJAA8AAAAJAAQAAQAJAA8AAAAIAAQAAQAJAA8AAAAHAAQAAQAJAA8AAAAGAAQAAQAJAA8AAAAFAAQAAQAJAA8AAAAEAAQAAQAJAA8AAAADAAQAAQAJAA8AAAACAAQAAQAJAA8AAAABAAQAAQAJAA8AAAAAAAQAAQAJAA8AAAAAAAMAAQAJAA8AAAAAAAIAAQAJAA8AAAAAAAEAAQAJAA8AAAABAAAAAQAJAA8AAAACAAAAAQAJAA8AAAADAAAAAQAJAA8AAAAEAAAAAQAJAA8AAAAFAAAAAQAJAA8AAAAGAAAAAQAJAA8AAAAHAAAAAQAJAA8AAAAIAAAAAQAJAA8AAAAJAAAAAQAJAA8AAAAJAAEAAQAJAA8AAAAJAAIAAQAJAA8AAAAJAAMAAQAJAA8AAAAFAAIAAQAJAA8AAAAFAAEAAQAJAA8AAAAEAAEAAQAJAA8AAAADAAEAAQAJAA8AAAACAAEAAQAJAA8AAAABAAEAAQAJAA8AAAABAAIAAQAJAA8AAAABAAMAAQAJAA8AAAACAAMAAQAJAA8AAAACAAIAAQAJAA8AAAADAAIAAQAJAA8AAAADAAMAAQAJAA8AAAAEAAMAAQAJAA8AAAAEAAIAAQAJAA8AAAAFAAMAAQAJAA8AAAAGAAMAAQAJAA8AAAAGAAIAAQAJAA8AAAAGAAEAAQAJAA8AAAAHAAEAAQAJAA8AAAAHAAIAAQAJAA8AAAAHAAMAAQAJAA8AAAAIAAMAAQAJAA8AAAAIAAIAAQAJAA8AAAAIAAEAAQAJAA8AAAAEAAUAAQAJACEAAAAFAAUAAQAJACEAAAA=")
+tile_set = ExtResource("floors")
+
+[node name="墙与门" type="Node2D" parent="房间/餐厅" unique_id=1918183932]
+
+[node name="西墙_北段" type="StaticBody2D" parent="房间/餐厅/墙与门" unique_id=218994257]
+z_index = -7
+position = Vector2(-24, 120)
+script = ExtResource("wall_skin")
+profile = 1
+door_ends = 1
+metadata/_edit_group_ = true
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/餐厅/墙与门/西墙_北段" unique_id=50013411]
+shape = SubResource("Wall_13")
+
+[node name="南墙_西段" type="StaticBody2D" parent="房间/餐厅/墙与门" unique_id=2048266051]
+z_index = -7
+position = Vector2(72, 240)
+script = ExtResource("wall_skin")
+finish = 3
+side_runs = 1
+door_ends = 2
+metadata/_edit_group_ = true
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/餐厅/墙与门/南墙_西段" unique_id=1955775546]
+shape = SubResource("Wall_18")
+
+[node name="南墙_东段" type="StaticBody2D" parent="房间/餐厅/墙与门" unique_id=401738466]
+z_index = -7
+position = Vector2(408, 240)
+script = ExtResource("wall_skin")
+finish = 3
+side_runs = 2
+inner_face_left = true
+metadata/_edit_group_ = true
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/餐厅/墙与门/南墙_东段" unique_id=1352506742]
+shape = SubResource("Wall_19")
+
+[node name="西门" type="Node2D" parent="房间/餐厅/墙与门" unique_id=1090147620]
+z_index = -5
+position = Vector2(-48, 0)
+script = ExtResource("threshold")
+direction = 1
+opening = Vector2i(48, 96)
+sill_material = 1
+
+[node name="厨房门" type="Node2D" parent="房间/餐厅/墙与门" unique_id=1454463405]
+z_index = -5
+position = Vector2(192, -96)
+script = ExtResource("threshold")
+sill_material = 1
+
+[node name="过梁" type="Node2D" parent="房间/餐厅/墙与门/厨房门" unique_id=974686638]
+z_index = 2
+z_as_relative = false
+script = ExtResource("door_lintel")
+crossbeam = true
+
+[node name="Passage" type="Area2D" parent="房间/餐厅/墙与门/厨房门/过梁" unique_id=1126787008]
+position = Vector2(48, 34)
+collision_layer = 0
+collision_mask = 6
+monitorable = false
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/餐厅/墙与门/厨房门/过梁/Passage" unique_id=2001724210]
+shape = SubResource("NorthPassageSensor")
+
+[node name="建筑细部" type="Node2D" parent="房间/餐厅" unique_id=1457251393]
+y_sort_enabled = true
+
+[node name="北缘左" type="Node2D" parent="房间/餐厅/建筑细部" unique_id=1904490120]
+z_index = -8
+script = ExtResource("floor_joinery")
+surface = 2
+span = Vector2i(192, 8)
+
+[node name="北缘右" type="Node2D" parent="房间/餐厅/建筑细部" unique_id=1062994119]
+z_index = -8
+position = Vector2(288, 0)
+script = ExtResource("floor_joinery")
+surface = 2
+span = Vector2i(192, 8)
+
+[node name="南缘左" type="Node2D" parent="房间/餐厅/建筑细部" unique_id=1807748329]
+z_index = -8
+position = Vector2(0, 184)
+script = ExtResource("floor_joinery")
+surface = 2
+span = Vector2i(192, 8)
+
+[node name="南缘右" type="Node2D" parent="房间/餐厅/建筑细部" unique_id=1668870279]
+z_index = -8
+position = Vector2(288, 184)
+script = ExtResource("floor_joinery")
+surface = 2
+span = Vector2i(192, 8)
+
+[node name="东缘" type="Node2D" parent="房间/餐厅/建筑细部" unique_id=1975223903]
+z_index = -8
+position = Vector2(472, 0)
+script = ExtResource("floor_joinery")
+surface = 2
+span = Vector2i(8, 192)
+
+[node name="西墙边" type="Node2D" parent="房间/餐厅/建筑细部" unique_id=1008529172]
+z_index = -8
+position = Vector2(0, 96)
+script = ExtResource("floor_joinery")
+surface = 2
+span = Vector2i(8, 96)
+
+[node name="壁灯光" type="Sprite2D" parent="房间/餐厅/建筑细部" unique_id=1759864001]
+self_modulate = Color(0.82, 0.77, 0.68, 1)
+z_index = -5
+position = Vector2(96, -75)
+texture = ExtResource("lantern_glow")
+centered = false
+
+[node name="壁灯" type="Sprite2D" parent="房间/餐厅/建筑细部" unique_id=1790515195]
+z_index = -5
+position = Vector2(136, -66)
+texture = ExtResource("lantern")
+centered = false
+
+[node name="餐桌" type="StaticBody2D" parent="房间/餐厅/建筑细部" unique_id=1802712631]
+position = Vector2(361, 143)
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/餐厅/建筑细部/餐桌" unique_id=1524776923]
+position = Vector2(0, -37.5)
+shape = SubResource("S_80x75")
+
+[node name="落地阴影" type="Node2D" parent="房间/餐厅/建筑细部/餐桌" unique_id=1571666363]
+z_index = -4
+z_as_relative = false
+position = Vector2(0, -25)
+script = ExtResource("foot_shadow")
+footprint = Vector2i(80, 73)
+
+[node name="橡木桌" type="Sprite2D" parent="房间/餐厅/建筑细部/餐桌" unique_id=1715964562]
+self_modulate = Color(0.94, 0.81, 0.67, 1)
+position = Vector2(-45, -126)
+texture = ExtResource("kitch")
+centered = false
+region_enabled = true
+region_rect = Rect2(171, 720, 90, 126)
+
+[node name="北侧餐盘" type="Sprite2D" parent="房间/餐厅/建筑细部/餐桌" unique_id=76953990]
+self_modulate = Color(0.88, 0.84, 0.78, 1)
+position = Vector2(-16, -109)
+texture = ExtResource("kitch")
+centered = false
+region_enabled = true
+region_rect = Rect2(102, 1830, 36, 30)
+
+[node name="南侧餐盘" type="Sprite2D" parent="房间/餐厅/建筑细部/餐桌" unique_id=1603240529]
+self_modulate = Color(0.88, 0.84, 0.78, 1)
+position = Vector2(-4, -57)
+texture = ExtResource("kitch")
+centered = false
+region_enabled = true
+region_rect = Rect2(150, 1830, 36, 30)
+
+[node name="西餐椅" type="StaticBody2D" parent="房间/餐厅/建筑细部" unique_id=781226439]
+position = Vector2(288, 119)
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/餐厅/建筑细部/西餐椅" unique_id=357507333]
+position = Vector2(0, -11.5)
+shape = SubResource("S_31x23")
+
+[node name="落地阴影" type="Node2D" parent="房间/餐厅/建筑细部/西餐椅" unique_id=1966817257]
+z_index = -4
+z_as_relative = false
+position = Vector2(0, -8)
+script = ExtResource("foot_shadow")
+footprint = Vector2i(31, 21)
+
+[node name="木椅" type="Sprite2D" parent="房间/餐厅/建筑细部/西餐椅" unique_id=1384913444]
+self_modulate = Color(0.88, 0.84, 0.78, 1)
+position = Vector2(-20, -75)
+texture = ExtResource("commons")
+centered = false
+region_enabled = true
+region_rect = Rect2(198, 546, 39, 75)
+
+[node name="东餐椅" type="StaticBody2D" parent="房间/餐厅/建筑细部" unique_id=1404607635]
+position = Vector2(434, 119)
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/餐厅/建筑细部/东餐椅" unique_id=1811481008]
+position = Vector2(0, -11.5)
+shape = SubResource("S_31x23")
+
+[node name="落地阴影" type="Node2D" parent="房间/餐厅/建筑细部/东餐椅" unique_id=1343821917]
+z_index = -4
+z_as_relative = false
+position = Vector2(0, -8)
+script = ExtResource("foot_shadow")
+footprint = Vector2i(31, 21)
+
+[node name="木椅" type="Sprite2D" parent="房间/餐厅/建筑细部/东餐椅" unique_id=1251583518]
+self_modulate = Color(0.88, 0.84, 0.78, 1)
+position = Vector2(-20, -75)
+texture = ExtResource("commons")
+centered = false
+region_enabled = true
+region_rect = Rect2(243, 546, 39, 75)
+
+[node name="餐边柜" type="StaticBody2D" parent="房间/餐厅/建筑细部" unique_id=1158047614]
+position = Vector2(85, 28)
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/餐厅/建筑细部/餐边柜" unique_id=1357826095]
+position = Vector2(0, -9.5)
+shape = SubResource("S_109x19")
+
+[node name="落地阴影" type="Node2D" parent="房间/餐厅/建筑细部/餐边柜" unique_id=957252915]
+z_index = -4
+z_as_relative = false
+position = Vector2(0, -7)
+script = ExtResource("foot_shadow")
+footprint = Vector2i(109, 17)
+
+[node name="柜面" type="Sprite2D" parent="房间/餐厅/建筑细部/餐边柜" unique_id=1852827711]
+self_modulate = Color(0.88, 0.84, 0.78, 1)
+position = Vector2(-66, -42)
+texture = ExtResource("kitch")
+centered = false
+region_enabled = true
+region_rect = Rect2(603, 828, 138, 42)
+
+[node name="陶盘" type="Sprite2D" parent="房间/餐厅/建筑细部/餐边柜" unique_id=118603932]
+self_modulate = Color(0.88, 0.84, 0.78, 1)
+position = Vector2(-49, -56)
+texture = ExtResource("kitch")
+centered = false
+region_enabled = true
+region_rect = Rect2(102, 870, 36, 30)
+
+[node name="水罐" type="Sprite2D" parent="房间/餐厅/建筑细部/餐边柜" unique_id=185323936]
+self_modulate = Color(0.88, 0.84, 0.78, 1)
+position = Vector2(20, -62)
+texture = ExtResource("tea")
+centered = false
+region_enabled = true
+region_rect = Rect2(537, 171, 30, 39)
+
+[node name="窗光与墙根投影" type="Node2D" parent="房间/餐厅/建筑细部" unique_id=1185249638]
+z_index = -6
+script = ExtResource("room_light")
+glass_width = 0
+
+[node name="茶水间" type="Node2D" parent="房间" unique_id=1301287314]
+y_sort_enabled = true
+position = Vector2(816, 672)
+
+[node name="地板" type="TileMapLayer" parent="房间/茶水间" unique_id=947169058]
+self_modulate = Color(0.79, 0.77, 0.75, 1)
+z_index = -10
+tile_map_data = PackedByteArray("AAAAAAAAAQAJABgAAAAJAAIAAQAJABgAAAAAAAIAAQAJABgAAAABAAIAAQAJABgAAAACAAIAAQAJABgAAAADAAIAAQAJABgAAAAEAAIAAQAJABgAAAAFAAIAAQAJABgAAAAGAAIAAQAJABgAAAAHAAIAAQAJABgAAAAIAAIAAQAJABgAAAAAAAEAAQAJABgAAAABAAAAAQAJABgAAAACAAAAAQAJABgAAAADAAAAAQAJABgAAAAEAAAAAQAJABgAAAAFAAAAAQAJABgAAAAGAAAAAQAJABgAAAAHAAAAAQAJABgAAAAIAAAAAQAJABgAAAAJAAAAAQAJABgAAAAJAAEAAQAJABgAAAAIAAEAAQAJABgAAAAHAAEAAQAJABgAAAAGAAEAAQAJABgAAAAFAAEAAQAJABgAAAAEAAEAAQAJABgAAAADAAEAAQAJABgAAAACAAEAAQAJABgAAAABAAEAAQAJABgAAAA=")
+tile_set = ExtResource("floors")
+
+[node name="墙与门" type="Node2D" parent="房间/茶水间" unique_id=1353232048]
+
+[node name="餐厅门" type="Node2D" parent="房间/茶水间/墙与门" unique_id=309331949]
+z_index = -5
+position = Vector2(192, -96)
+script = ExtResource("threshold")
+sill_material = 2
+
+[node name="过梁" type="Node2D" parent="房间/茶水间/墙与门/餐厅门" unique_id=1190480656]
+z_index = 2
+z_as_relative = false
+script = ExtResource("door_lintel")
+crossbeam = true
+
+[node name="Passage" type="Area2D" parent="房间/茶水间/墙与门/餐厅门/过梁" unique_id=1862081212]
+position = Vector2(48, 34)
+collision_layer = 0
+collision_mask = 6
+monitorable = false
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/茶水间/墙与门/餐厅门/过梁/Passage" unique_id=2090057690]
+shape = SubResource("NorthPassageSensor")
+
+[node name="西门" type="Node2D" parent="房间/茶水间/墙与门" unique_id=631306849]
+z_index = -5
+position = Vector2(-48, 0)
+script = ExtResource("threshold")
+direction = 1
+opening = Vector2i(48, 96)
+sill_material = 2
+
+[node name="建筑细部" type="Node2D" parent="房间/茶水间" unique_id=1706430486]
+y_sort_enabled = true
+
+[node name="北缘左" type="Node2D" parent="房间/茶水间/建筑细部" unique_id=1351946159]
+z_index = -8
+script = ExtResource("floor_joinery")
+surface = 3
+span = Vector2i(192, 8)
+
+[node name="北缘右" type="Node2D" parent="房间/茶水间/建筑细部" unique_id=1313935539]
+z_index = -8
+position = Vector2(288, 0)
+script = ExtResource("floor_joinery")
+surface = 3
+span = Vector2i(192, 8)
+
+[node name="南缘左" type="Node2D" parent="房间/茶水间/建筑细部" unique_id=279572083]
+z_index = -8
+position = Vector2(0, 88)
+script = ExtResource("floor_joinery")
+surface = 3
+span = Vector2i(192, 8)
+
+[node name="南缘右" type="Node2D" parent="房间/茶水间/建筑细部" unique_id=1159645083]
+z_index = -8
+position = Vector2(288, 88)
+script = ExtResource("floor_joinery")
+surface = 3
+span = Vector2i(192, 8)
+
+[node name="东缘" type="Node2D" parent="房间/茶水间/建筑细部" unique_id=898397847]
+z_index = -8
+position = Vector2(472, 0)
+script = ExtResource("floor_joinery")
+surface = 3
+span = Vector2i(8, 96)
+
+[node name="南缘中段" type="Node2D" parent="房间/茶水间/建筑细部" unique_id=715357608]
+z_index = -8
+position = Vector2(192, 88)
+script = ExtResource("floor_joinery")
+surface = 3
+span = Vector2i(96, 8)
+
+[node name="壁灯光" type="Sprite2D" parent="房间/茶水间/建筑细部" unique_id=51810688]
+self_modulate = Color(0.82, 0.77, 0.68, 1)
+z_index = -5
+position = Vector2(104, -76)
+texture = ExtResource("lantern_glow")
+centered = false
+
+[node name="壁灯" type="Sprite2D" parent="房间/茶水间/建筑细部" unique_id=395593209]
+z_index = -5
+position = Vector2(144, -67)
+texture = ExtResource("lantern")
+centered = false
+
+[node name="茶具柜" type="StaticBody2D" parent="房间/茶水间/建筑细部" unique_id=51657720]
+position = Vector2(380, 24)
+
+[node name="碰撞" type="CollisionShape2D" parent="房间/茶水间/建筑细部/茶具柜" unique_id=829777447]
+position = Vector2(0, -9)
+shape = SubResource("S_127x18")
+
+[node name="落地阴影" type="Node2D" parent="房间/茶水间/建筑细部/茶具柜" unique_id=2072507863]
+z_index = -4
+z_as_relative = false
+position = Vector2(0, -6)
+script = ExtResource("foot_shadow")
+footprint = Vector2i(127, 16)
+
+[node name="青瓷台面与木柜" type="Node2D" parent="房间/茶水间/建筑细部/茶具柜" unique_id=1708963841]
+script = ExtResource("fitted_cabinet")
+width = 142
+glazed = true
+
+[node name="茶壶" type="Sprite2D" parent="房间/茶水间/建筑细部/茶具柜" unique_id=197472149]
+self_modulate = Color(0.88, 0.84, 0.78, 1)
+position = Vector2(-48, -85)
+texture = ExtResource("tea")
+centered = false
+region_enabled = true
+region_rect = Rect2(585, 171, 33, 39)
+
+[node name="杯组" type="Sprite2D" parent="房间/茶水间/建筑细部/茶具柜" unique_id=1040892685]
+self_modulate = Color(0.88, 0.84, 0.78, 1)
+position = Vector2(18, -69)
+texture = ExtResource("kitch")
+centered = false
+region_enabled = true
+region_rect = Rect2(633, 360, 21, 24)
+
+[node name="西壁杯架" type="Sprite2D" parent="房间/茶水间/建筑细部" unique_id=2123056693]
+self_modulate = Color(0.77, 0.83, 0.75, 1)
+z_index = -5
+position = Vector2(18, -52)
+texture = ExtResource("kitch")
+centered = false
+region_enabled = true
+region_rect = Rect2(579, 459, 81, 30)
+
+[node name="备茶壶" type="Sprite2D" parent="房间/茶水间/建筑细部" unique_id=262869890]
+self_modulate = Color(0.84, 0.86, 0.8, 1)
+z_index = -5
+position = Vector2(48, -74)
+texture = ExtResource("tea")
+centered = false
+region_enabled = true
+region_rect = Rect2(537, 171, 30, 39)
+
+[node name="窗光与墙根投影" type="Node2D" parent="房间/茶水间/建筑细部" unique_id=1161686170]
+z_index = -6
+script = ExtResource("room_light")
+extent = Vector2i(480, 96)
+glass_width = 0
+
+[node name="外墙" type="Node2D" parent="." unique_id=81947587]
+editor_description = "按方位选择整段移动。展开「碰撞」，在检查器中修改矩形 Size，墙面会随尺寸刷新。改通道位置后，也要在 NavLayer 更新可走格。"
+
+[node name="北外墙" type="StaticBody2D" parent="外墙" unique_id=122534812]
+z_index = -7
+position = Vector2(312, 0)
+script = ExtResource("wall_skin")
+corners = 1
+side_runs = 2
+metadata/_edit_group_ = true
+
+[node name="碰撞" type="CollisionShape2D" parent="外墙/北外墙" unique_id=2099709479]
+shape = SubResource("Wall_01")
+
+[node name="北外墙东翼" type="StaticBody2D" parent="外墙" unique_id=887700121]
+z_index = -7
+position = Vector2(1032, 0)
+script = ExtResource("wall_skin")
+finish_changes = Dictionary[int, int]({
+96: 4
+})
+corners = 2
+side_runs = 1
+inner_face_left = true
+metadata/_edit_group_ = true
+
+[node name="碰撞" type="CollisionShape2D" parent="外墙/北外墙东翼" unique_id=887700122]
+shape = SubResource("Wall_01East")
+
+[node name="西墙_起居段" type="StaticBody2D" parent="外墙" unique_id=46482325]
+z_index = -7
+position = Vector2(24, 240)
+script = ExtResource("wall_skin")
+profile = 1
+metadata/_edit_group_ = true
+
+[node name="碰撞" type="CollisionShape2D" parent="外墙/西墙_起居段" unique_id=1569208483]
+shape = SubResource("Wall_02")
+
+[node name="东墙_厨房段" type="StaticBody2D" parent="外墙" unique_id=1294406026]
+z_index = -7
+position = Vector2(1320, 168)
+script = ExtResource("wall_skin")
+profile = 1
+inner_face_left = true
+metadata/_edit_group_ = true
+
+[node name="碰撞" type="CollisionShape2D" parent="外墙/东墙_厨房段" unique_id=552490415]
+shape = SubResource("Wall_05")
+
+[node name="东墙_餐厅段" type="StaticBody2D" parent="外墙" unique_id=1177789076]
+z_index = -7
+position = Vector2(1320, 480)
+script = ExtResource("wall_skin")
+profile = 1
+inner_face_left = true
+metadata/_edit_group_ = true
+
+[node name="碰撞" type="CollisionShape2D" parent="外墙/东墙_餐厅段" unique_id=1336138717]
+shape = SubResource("Wall_10")
+
+[node name="西墙_营地段" type="StaticBody2D" parent="外墙" unique_id=1747191817]
+z_index = -7
+position = Vector2(24, 600)
+script = ExtResource("wall_skin")
+profile = 1
+door_ends = 2
+metadata/_edit_group_ = true
+
+[node name="碰撞" type="CollisionShape2D" parent="外墙/西墙_营地段" unique_id=1621586830]
+shape = SubResource("Wall_14")
+
+[node name="东墙_茶水间段" type="StaticBody2D" parent="外墙" unique_id=319396913]
+z_index = -7
+position = Vector2(1320, 720)
+script = ExtResource("wall_skin")
+profile = 1
+inner_face_left = true
+metadata/_edit_group_ = true
+
+[node name="碰撞" type="CollisionShape2D" parent="外墙/东墙_茶水间段" unique_id=1830521984]
+shape = SubResource("Wall_20")
+
+[node name="南侧前墙_西段" type="StaticBody2D" parent="外墙" unique_id=2073960882]
+z_index = 3
+position = Vector2(312, 816)
+script = ExtResource("wall_skin")
+profile = 2
+corners = 1
+metadata/_edit_group_ = true
+
+[node name="碰撞" type="CollisionShape2D" parent="外墙/南侧前墙_西段" unique_id=1749026038]
+shape = SubResource("Wall_22")
+
+[node name="南侧前墙_东段" type="StaticBody2D" parent="外墙" unique_id=929088180]
+z_index = 3
+position = Vector2(1032, 816)
+script = ExtResource("wall_skin")
+profile = 2
+corners = 2
+metadata/_edit_group_ = true
+
+[node name="碰撞" type="CollisionShape2D" parent="外墙/南侧前墙_东段" unique_id=246622657]
+shape = SubResource("Wall_23")
+
+[node name="出口边界" type="StaticBody2D" parent="外墙" unique_id=1702103588]
+position = Vector2(672, 888)
+metadata/_edit_group_ = true
+
+[node name="碰撞" type="CollisionShape2D" parent="外墙/出口边界" unique_id=1136617253]
+shape = SubResource("Wall_24")
+
+[node name="西侧石基" type="Node2D" parent="外墙" unique_id=83423167]
+z_index = 2
+position = Vector2(0, 815)
+script = ExtResource("floor_joinery")
+surface = 4
+span = Vector2i(624, 16)
+
+[node name="东侧石基" type="Node2D" parent="外墙" unique_id=1768123537]
+z_index = 2
+position = Vector2(720, 815)
+script = ExtResource("floor_joinery")
+surface = 4
+span = Vector2i(624, 16)
+
+[node name="西侧发射台" parent="." unique_id=887700127 instance=ExtResource("camp_launch")]
+
+[node name="北回廊" type="Node2D" parent="." unique_id=887700125]
+z_index = -6
+script = ExtResource("gallery_floor")
+
+[node name="公会酒馆" parent="." unique_id=887700126 instance=ExtResource("guild_day")]
+position = Vector2(288, -768)
+on_house_floor = true
+
+[node name="住户" parent="." unique_id=1399594541 instance=ExtResource("npc")]
+position = Vector2(246, 581)
+sheet = ExtResource("resident")
+speed = 61.0
+dwell_time = 4.0
+face_down_at_waypoint = true
+dialogue_json = "res://entries/my_room/dialogue.json"
+
+[node name="Headset" type="Node2D" parent="住户"]
+script = ExtResource("resident_headset")
+
+[node name="巡游点_营地" type="Marker2D" parent="住户" unique_id=508527124]
+
+[node name="巡游点_北门" type="Marker2D" parent="住户" unique_id=464886731]
+position = Vector2(42, -31)
+
+[node name="巡游点_起居室" type="Marker2D" parent="住户" unique_id=1827431143]
+position = Vector2(42, -183)
+
+[node name="EntryPoint" type="Marker2D" parent="." unique_id=1219081839 groups=["entry_point"]]
+position = Vector2(240, 720)
+
+[node name="ExitPortal" parent="." unique_id=1021184875 instance=ExtResource("portal")]
+position = Vector2(672, 840)
+scale = Vector2(2, 1)
+target_scene = "res://entries/my_room/inner_room.tscn"

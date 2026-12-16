@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://entries/my_room/assets/stargazing/cloud_transition.gdshader" id="1_cloud"]
+[ext_resource type="Texture2D" path="res://entries/my_room/assets/stargazing/textures/cloud_weather.png" id="2_weather"]
+
+[resource]
+shader = ExtResource("1_cloud")
+shader_parameter/weather_map = ExtResource("2_weather")
