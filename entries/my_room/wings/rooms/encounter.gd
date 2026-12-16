@@ -5,6 +5,7 @@ extends "res://entries/my_room/wings/exhibit.gd"
 ## 先检查南边唱机底板，再擦右凳；客人旁按 E、空格陪坐，选择邀请，避雨后主动宽恕。
 
 const ROOM_EDITION := 3
+const DialogueTheme := preload("res://entries/my_room/wings/guild/guild_theme.gd")
 const INK := "311d29"
 const WHITE := "ffffff"
 const BLACK := "000000"
@@ -29,6 +30,8 @@ var lint := 0.0
 var jam := 0.0
 var answer := ""
 var glow_time := 0.0
+var _theme: DialogueTheme
+var _border: StyleBoxFlat
 
 
 func use(id: String) -> void:
@@ -38,7 +41,7 @@ func use(id: String) -> void:
 	if forgiven:
 		sound("glass",523,0.32)
 		match id:
-			"seat": note("「坐我旁边吧。那边是干的。」")
+			"seat": GameShell.say("「坐我旁边吧。那边是干的。」")
 			"jukebox": note("唱针还是卡着。有人用两只茶杯打起了拍子。")
 			_: note("第二杯刚添了热茶。守夜人在右边的凳子上等你。")
 		return
@@ -60,7 +63,82 @@ func use(id: String) -> void:
 		_:
 			phase = Phase.LISTEN
 			var remark := "唱机不响了，怎么还在滴答？" if wet else "你也在等雨停吗？"
-			note("「"+remark+"」　空格 陪坐　Esc 先去看看",0)
+			_prompt("「"+remark+"」　空格 陪坐　Esc 先去看看")
+
+
+# Keep the village's Panel and Label. Only their theme and placement change
+# while the player is choosing a response. The game board owns no dialogue.
+func _prompt(text: String) -> void:
+	if _theme == null:
+		var ui := get_node("/root/DialogueUI") as DialogueUI
+		_theme = DialogueTheme.new()
+		_theme.attach(ui)
+		_border = StyleBoxFlat.new()
+		_border.bg_color = Color.BLACK
+		_border.border_color = Color.WHITE
+		_border.set_content_margin_all(0)
+		_theme.panel.add_theme_stylebox_override("panel", _border)
+		_theme.label.add_theme_color_override("font_color", Color.WHITE)
+		_theme.label.add_theme_color_override("font_shadow_color", Color.TRANSPARENT)
+		ui.closed.connect(_confirm_prompt)
+	GameShell.say(text)
+	_theme.ui.skip_typing()
+	_layout_prompt()
+
+
+func _layout_prompt() -> void:
+	if phase == Phase.LISTEN:
+		var viewport := get_viewport_rect().size
+		var bottom := Transform2D(0, Vector2(viewport.x / 2, viewport.y))
+		if _border.border_width_left != 2:
+			_border.set_border_width_all(2)
+		_theme.arrange(bottom, Rect2(-280,-70,560,52), Vector2(22,32), 24, 18)
+	else:
+		var view := get_global_transform_with_canvas().translated_local(focal().round())
+		var width := maxi(1, roundi(3 * view.get_scale().x))
+		if _border.border_width_left != width:
+			_border.set_border_width_all(width)
+		# Grow upward for the extra reply, keeping the controls clear below.
+		var extra := 31 * maxi(0, _theme.label.text.count("\n") - 1)
+		_theme.arrange(view, Rect2(-220,-16-extra,440,92+extra), Vector2(24,35), 31, 17)
+
+
+func _show_choice() -> void:
+	match phase:
+		Phase.MERCY:
+			_prompt(answer + "\n「对不起，淋湿了你的袖口。」\n他把唯一的干毛巾递给你。")
+		Phase.RETRY:
+			_prompt("茶凉了。守夜人替你挡住了雨。\n他又端来一杯热茶。")
+		Phase.ACT:
+			if not answer.is_empty():
+				_prompt(answer + ("\n按 Esc 离席，去看看右凳。" if wet else "\n他还在等一句邀请。"))
+			elif wet:
+				_prompt("「我的灯漏雨了。」\n他一直望着右边的凳子。")
+			else:
+				_prompt("「你愿意跟我坐一会儿吗？」\n两张凳子都干了。")
+
+
+# E and Enter reach us only through the shared player's dialogue handling.
+func _confirm_prompt() -> void:
+	key(KEY_SPACE)
+	refresh()
+
+
+func _release_prompt() -> void:
+	if _theme == null:
+		return
+	var ui := _theme.ui
+	if is_instance_valid(ui):
+		ui.closed.disconnect(_confirm_prompt)
+		ui.close()
+	_theme.detach()
+	_theme = null
+	_border = null
+
+
+func _exit_tree() -> void:
+	_release_prompt()
+	super._exit_tree()
 
 
 func _hint() -> void:
@@ -71,13 +149,14 @@ func _hint() -> void:
 
 
 func key(code: Key) -> void:
-	var confirm := code in [KEY_SPACE,KEY_Z,KEY_ENTER,KEY_KP_ENTER]
+	var confirm := code in [KEY_SPACE,KEY_Z,KEY_KP_ENTER]
 	if phase in [Phase.DRIP,Phase.WIPE,Phase.RAIN,Phase.LISTEN]:
 		if phase == Phase.LISTEN and confirm:
 			hud.clear_message()
 			phase = Phase.ACT
 			warmth = 3
 			answer = ""
+			_show_choice()
 			sound("glass",329)
 		elif confirm:
 			sound("water",198,0.09,0.25)
@@ -115,6 +194,7 @@ func key(code: Key) -> void:
 				answer = "「右边那张凳子还在滴水……」"
 				if choice==0:
 					sound("water",184)
+					_show_choice()
 					return
 			elif not invited:
 				answer = "「谢谢。可是，我坐哪儿呢？」"
@@ -129,11 +209,14 @@ func key(code: Key) -> void:
 			elif invited and warmth>0 and not wet:
 				forgiven = true
 				glow_time = 0.0
-				_end("「谢谢。等你喝完这杯，我们再走。」",4.0)
+				cancel()
+				finish()
+				GameShell.say("「谢谢。等你喝完这杯，我们再走。」")
 				sound("chord",392,0.72)
 
 
 func _start_rain() -> void:
+	_release_prompt()
 	phase = Phase.RAIN
 	choice = 0
 	soak = 0.0
@@ -144,6 +227,7 @@ func _start_rain() -> void:
 
 
 func cancel() -> void:
+	_release_prompt()
 	phase = Phase.IDLE
 	elapsed = 0
 	invited = false
@@ -152,10 +236,10 @@ func cancel() -> void:
 	lint = 0
 
 
-func _end(message: String, seconds := 3.0) -> void:
+func _end(message: String) -> void:
 	cancel()
 	finish()
-	note(message,seconds)
+	note(message)
 
 
 func _rain_y(wave: int) -> float:
@@ -173,6 +257,8 @@ func tick(dt: float) -> void:
 		ambience("hearth",0.0 if phase>=Phase.ACT else 0.42*clampf(1-distance/350,0,1))
 	if not active:
 		return
+	if _theme != null:
+		_layout_prompt()
 	var prev := elapsed
 	elapsed += dt
 	if phase == Phase.DRIP:
@@ -207,10 +293,12 @@ func _rain(dt: float) -> void:
 			if warmth==0:
 				phase = Phase.RETRY
 				choice = 0
+				_show_choice()
 				return
 	if elapsed>=4.85:
 		phase = Phase.MERCY if invited else Phase.ACT
 		choice = 0
+		_show_choice()
 		sound("bell",659 if invited else 293,0.32)
 
 
@@ -449,7 +537,7 @@ func _keeper(x: int,y: int,mono: bool) -> void:
 		r(x+dx-2,head+18,4,2 if soak>0 else 6,WHITE if mono else "fff2af")
 
 
-func _frame(x:int,y:int,w:int,h:int,tint:String,border:int) -> void:
+func _game_border(x:int,y:int,w:int,h:int,tint:String,border:int) -> void:
 	r(x,y,w,h,tint)
 	r(x+border,y+border,w-2*border,h-2*border,BLACK)
 
@@ -507,26 +595,12 @@ func front() -> void:
 	if invited:
 		l(x+39,y-86,x+45,y-81,AMBER,2)
 		l(x+45,y-81,x+57,y-94,AMBER,2)
-	_frame(x-w/2,ty,w,h,WHITE,3)
 	if storm:
+		_game_border(x-w/2,ty,w,h,WHITE,3)
 		if elapsed >= SEAM:
 			_storm(x,y+18)
 			label_at(x+92,y+5,"方向键移动",13,WHITE)
 			label_at(x+92,y+26,"躲开白雨",13,AMBER)
-	else:
-		var line_one := "「我的灯漏雨了。」" if wet else "「你愿意跟我坐一会儿吗？」"
-		var line_two := "他一直望着右边的凳子。" if wet else "两张凳子都干了。"
-		if answer!="":
-			line_one = answer
-			line_two = "按 Esc 离席，去看看右凳。" if wet else "他还在等一句邀请。"
-		if phase==Phase.MERCY:
-			line_one = "「对不起，淋湿了你的袖口。」"
-			line_two = "他把唯一的干毛巾递给你。"
-		elif phase==Phase.RETRY:
-			line_one = "茶凉了。守夜人替你挡住了雨。"
-			line_two = "他又端来一杯热茶。"
-		label_at(x-196,ty+35,line_one,17,WHITE)
-		label_at(x-196,ty+66,line_two,17,WHITE)
 	label_at(x-219,y+98,"余温",14,WHITE)
 	for i in 3:
 		r(x-179+i*15,y+88,12,10,"ffdc33" if i<warmth else "b32431")
@@ -539,7 +613,7 @@ func front() -> void:
 	for j in 2:
 		var bx := x-220+j*151
 		var tint := "936347" if storm else ("fff35c" if j==choice else AMBER)
-		_frame(bx,y+109,129,32,tint,2)
+		_game_border(bx,y+109,129,32,tint,2)
 		if not storm and j==choice:
 			poly([[bx+9,y+119],[bx+18,y+125],[bx+9,y+131]],tint)
 		if phase==Phase.MERCY and j==0:

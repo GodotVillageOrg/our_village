@@ -18,7 +18,7 @@ func _remember(node: Object, keys: Array) -> void:
 		_saved.append([node,key,node.get(key)])
 
 
-func attach(window: DialogueUI, paint: Callable) -> void:
+func attach(window: DialogueUI, paint: Callable = Callable()) -> void:
 	ui=window
 	panel=ui.get_node("Panel")
 	padding=panel.get_node("Margin")
@@ -37,6 +37,8 @@ func attach(window: DialogueUI, paint: Callable) -> void:
 	label.add_theme_color_override("font_color",Color("fffaf1"))
 	label.add_theme_color_override("font_shadow_color",Color("0a0907"))
 	label.add_theme_constant_override("shadow_offset_x",0)
+	if not paint.is_valid():
+		return
 	decoration=Node2D.new()
 	decoration.name="GuildOrnaments"
 	decoration.set_meta(&"guild_trim",true)
@@ -58,12 +60,12 @@ func select_choice(index: int) -> void:
 	_tint.set_shader_parameter("second_selected", index == 1)
 
 
-func arrange(view: Transform2D, box: Rect2, text_origin: Vector2, pitch: float) -> void:
+func arrange(view: Transform2D, box: Rect2, text_origin: Vector2, pitch: float, font_px: int = 16) -> void:
 	var z:=view.get_scale().x
 	var rect:=Rect2((view*box.position).round(),(box.size*z).round())
 	if rect!=_last or panel.position!=rect.position or panel.size!=rect.size:
 		_last=rect
-		var px:=maxi(1,roundi(16*z))
+		var px:=maxi(1,roundi(font_px*z))
 		var f:=label.get_theme_font("font")
 		var h:=roundi(f.get_height(px))
 		var v:=roundi(pitch*z)
@@ -82,9 +84,11 @@ func arrange(view: Transform2D, box: Rect2, text_origin: Vector2, pitch: float) 
 		padding.add_theme_constant_override("margin_bottom",maxi(0,bottom))
 		panel.size=rect.size
 		panel.position=rect.position
-		decoration.position=-box.position*z
-		decoration.scale=Vector2.ONE*z
-	decoration.queue_redraw()
+		if decoration:
+			decoration.position=-box.position*z
+			decoration.scale=Vector2.ONE*z
+	if decoration:
+		decoration.queue_redraw()
 
 
 func detach() -> void:
